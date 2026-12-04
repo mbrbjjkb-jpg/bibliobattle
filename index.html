@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ビブリオバトル部</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f4f4f1;
+        --surface: #ffffff;
+        --ink: #23211d;
+        --ink-soft: #5c574d;
+        --line: #ddd8cc;
+        --accent: #9c3d2e;
+        --accent-ink: #ffffff;
+        --accent-soft: #f6e7e2;
+        --link: #1d5fa8;
+        --paper: #fdfcf9;
+        --paper-line: #e8e2d4;
+        --gold: #b8860b;
+        --shadow: 0 1px 3px rgba(30, 25, 15, .10), 0 6px 18px rgba(30, 25, 15, .06);
+        --prose-size: 1.125rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171713;
+          --surface: #22221e;
+          --ink: #ece8de;
+          --ink-soft: #a79f8f;
+          --line: #3c3a33;
+          --accent: #d98a76;
+          --accent-ink: #1d130e;
+          --accent-soft: #3a2721;
+          --link: #8dbde8;
+          --paper: #1f1f1b;
+          --paper-line: #37342c;
+          --gold: #d9a83f;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 6px 18px rgba(0, 0, 0, .3);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 56rem; margin: 0 auto; padding: 0 .9rem 3rem; }
+
+      /* ---------- バナー（1話に1枚。画像があれば banners/<key>.jpg、無ければCSSプレースホルダ） ---------- */
+      .banner {
+        margin: 0 -.9rem;
+        position: relative;
+        height: clamp(6.5rem, 22vw, 10rem);
+        overflow: hidden;
+        background: #2e3d4a;
+      }
+      .banner img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      /* 場所キーごとのプレースホルダ配色（画像が用意されるまでの仮表示） */
+      .banner[data-key="clubroom"]  { background: linear-gradient(160deg, #7d94a6 0%, #c8b18c 55%, #e0c49a 100%); }
+      .banner[data-key="library"]   { background: linear-gradient(160deg, #4a5a6a 0%, #8a7a5c 60%, #c8b18c 100%); }
+      .banner[data-key="classroom"] { background: linear-gradient(160deg, #8fb0c4 0%, #d9e2da 60%, #f0e3c0 100%); }
+      .banner[data-key="rooftop"]   { background: linear-gradient(180deg, #5b84a8 0%, #a8c4d8 55%, #e8d9b0 100%); }
+      .banner[data-key="bookstore"] { background: linear-gradient(160deg, #5d4632 0%, #96754c 60%, #c8a24a 100%); }
+      .banner[data-key="station"]   { background: linear-gradient(180deg, #6a7683 0%, #b8bcc0 55%, #e0d6bd 100%); }
+      .banner[data-key="cinema"]    { background: linear-gradient(160deg, #2c2438 0%, #5c3a54 60%, #8c4a4a 100%); }
+      .banner[data-key="tournament"]{ background: linear-gradient(160deg, #37455c 0%, #7a8aa0 60%, #d8cba8 100%); }
+      .banner[data-key="generic"]   { background: linear-gradient(160deg, #66707a 0%, #a89a80 60%, #d9c9a3 100%); }
+
+      /* ---------- 見出し（今回の話のタイトル。必ず1行） ---------- */
+      .head { padding: 1.1rem .1rem .4rem; }
+      .head h1 {
+        margin: 0;
+        font-family: "Noto Serif JP", serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        letter-spacing: .03em;
+        white-space: nowrap;
+      }
+      .head .ep-date { margin: .15rem 0 0; font-size: .8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+      /* ---------- 操作バー ---------- */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        align-items: center;
+        margin: .8rem 0 .6rem;
+      }
+      .toolbar .group {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: .55rem;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .toolbar button {
+        appearance: none;
+        border: 0;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: .9rem;
+        padding: .35rem .8rem;
+        cursor: pointer;
+        min-width: 2.75rem;
+      }
+      .toolbar button + button { border-left: 1px solid var(--line); }
+      .toolbar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+      .toolbar button:active { filter: brightness(.94); }
+      .toolbar .solo {
+        border: 1px solid var(--line);
+        border-radius: .55rem;
+      }
+      .toolbar .lbl { font-size: .8rem; color: var(--ink-soft); margin-right: -.15rem; }
+
+      /* ---------- 縦書き本文（テストページで実機確認済みの実装をそのまま移植） ---------- */
+      .reader-frame {
+        position: relative;
+        background: var(--paper);
+        border: 1px solid var(--paper-line);
+        border-radius: .5rem;
+        box-shadow: var(--shadow);
+      }
+      .prose {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        width: 100%;
+        margin: 0 auto;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-behavior: auto;
+        height: calc(100dvh - clamp(6.5rem, 22vw, 10rem) - 4.2rem);
+        min-height: 24rem;
+        padding: 1.4rem 0;
+        font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif;
+        font-size: var(--prose-size);
+        line-height: 2.05;
+        letter-spacing: .05em;
+        line-break: strict;
+        overflow-wrap: break-word;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+      }
+      .prose p { margin: 0; text-indent: 1em; }
+      .prose p + p { margin-inline-start: 1.1em; }
+      .prose p.no-indent { text-indent: 0; }
+      .prose .scene {
+        text-indent: 0;
+        text-align: center;
+        color: var(--ink-soft);
+        letter-spacing: .5em;
+      }
+      .prose .end-mark {
+        text-indent: 0;
+        text-align: center;
+        margin-block-start: 1lh;
+      }
+      .prose .end-mark span {
+        display: inline-block;
+        inline-size: 50%;
+        inline-size: 50dvh;
+        block-size: .07em;
+        background: var(--ink-soft);
+        border-radius: 999px;
+        vertical-align: middle;
+      }
+      .tcy { text-combine-upright: all; }
+      .prose ruby rt { font-size: .52em; letter-spacing: 0; }
+      .prose a.book-link {
+        color: var(--link);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: .18em;
+        padding: .1em 0;
+        cursor: pointer;
+      }
+      .prose .rating {
+        font-size: .82em;
+        color: var(--gold);
+        letter-spacing: .05em;
+        white-space: nowrap;
+      }
+      .edge-tap {
+        position: absolute;
+        top: 0; bottom: 0;
+        width: 3.4rem;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        cursor: pointer;
+        z-index: 2;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: none;
+      }
+      .edge-tap.next { left: 0; border-radius: .5rem 0 0 .5rem; }
+      .edge-tap.prev { right: 0; border-radius: 0 .5rem .5rem 0; }
+      .edge-tap:active { background: rgba(140, 130, 110, .18); }
+      .edge-tap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .pager button { touch-action: manipulation; }
+      .prose .end-spacer { margin: 0; padding: 0; }
+      .scroll-cue {
+        margin: .45rem .1rem 0;
+        font-size: .8rem;
+        color: var(--ink-soft);
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .progress {
+        height: .35rem;
+        background: var(--line);
+        border-radius: 999px;
+        margin-top: .5rem;
+        overflow: hidden;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .progress > i {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        border-radius: 999px;
+        transition: width .15s ease-out;
+      }
+      .pager { display: flex; gap: .5rem; margin-top: .6rem; }
+      .pager button {
+        flex: 1;
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: .55rem;
+        font: inherit;
+        font-size: .92rem;
+        padding: .45rem .5rem;
+        cursor: pointer;
+      }
+      .pager button:active { filter: brightness(.94); }
+
+      /* ---------- 本カード ---------- */
+      .section-title {
+        margin: 1.8rem 0 .6rem;
+        font-family: "Noto Serif JP", serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: .05em;
+      }
+      .book-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: 1rem 1.1rem 1.1rem;
+        margin-bottom: .8rem;
+        transition: outline-color .3s;
+        outline: 3px solid transparent;
+        outline-offset: 2px;
+      }
+      .book-card.flash { outline-color: var(--accent); }
+      .book-card h3 {
+        margin: 0;
+        font-family: "Noto Serif JP", serif;
+        font-size: 1.2rem;
+      }
+      .book-card .author { margin: .15rem 0 0; color: var(--ink-soft); font-size: .9rem; }
+      .book-card .meta {
+        display: flex; flex-wrap: wrap; gap: .45rem .9rem; align-items: center;
+        margin-top: .55rem; font-size: .9rem;
+      }
+      .book-card .stars { color: var(--gold); letter-spacing: .08em; }
+      .book-card .score { font-weight: 700; }
+      .book-card .src { font-size: .82rem; color: var(--ink-soft); }
+      .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+      .tags span {
+        font-size: .78rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .12rem .6rem;
+        color: var(--ink-soft);
+        background: var(--bg);
+      }
+      .book-card .intro { margin: .7rem 0 0; font-size: .93rem; }
+      .feedback { display: flex; gap: .5rem; margin-top: .85rem; }
+      .feedback button {
+        flex: 1;
+        appearance: none;
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: .55rem;
+        font: inherit;
+        font-size: .95rem;
+        font-weight: 500;
+        padding: .5rem;
+        cursor: pointer;
+      }
+      .feedback button[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .ext-links { display: flex; gap: .5rem; margin-top: .55rem; }
+      .ext-links a {
+        flex: 1;
+        text-align: center;
+        color: var(--link);
+        font-size: .9rem;
+        padding: .45rem;
+        text-decoration: underline;
+        text-underline-offset: .2em;
+      }
+      .fb-note { margin: .5rem 0 0; font-size: .78rem; color: var(--ink-soft); }
+
+      /* ---------- 過去の話 ---------- */
+      .archive {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: .4rem 1.1rem .8rem;
+      }
+      .archive ul { margin: 0; padding: 0; list-style: none; }
+      .archive li { border-bottom: 1px dashed var(--line); }
+      .archive li:last-child { border-bottom: 0; }
+      .archive a {
+        display: flex;
+        align-items: baseline;
+        gap: .8rem;
+        padding: .65rem .1rem;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .archive a:active { background: var(--accent-soft); }
+      .archive .date {
+        flex: none;
+        font-size: .8rem;
+        color: var(--ink-soft);
+        font-variant-numeric: tabular-nums;
+      }
+      .archive .ttl { font-family: "Noto Serif JP", serif; font-size: .98rem; }
+      .archive .ttl::after { content: "›"; margin-left: .4rem; color: var(--ink-soft); }
+      .archive-note { margin: .55rem 0 0; font-size: .78rem; color: var(--ink-soft); }
+
+      /* ---------- ページリンクカード ---------- */
+      .page-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: .8rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: .85rem 1.1rem;
+        color: var(--ink);
+        text-decoration: none;
+        width: 100%;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .page-link .pl-main { font-family: "Noto Serif JP", serif; font-size: 1.05rem; font-weight: 700; }
+      .page-link .pl-sub { display: block; font-size: .8rem; color: var(--ink-soft); margin-top: .1rem; }
+      .page-link .pl-arrow { color: var(--accent); font-size: 1.3rem; flex: none; }
+      .page-link:active { background: var(--accent-soft); }
+
+      /* ---------- サブページ共通 ---------- */
+      .back-row { margin: 1rem 0 0; }
+      .back-link {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--link);
+        border-radius: .55rem;
+        font: inherit;
+        font-size: .92rem;
+        padding: .45rem .9rem;
+        cursor: pointer;
+      }
+      .back-link:active { filter: brightness(.94); }
+      .page-title {
+        margin: 1rem 0 .2rem;
+        font-family: "Noto Serif JP", serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+      }
+      .page-sub { margin: 0 0 .4rem; color: var(--ink-soft); font-size: .92rem; }
+
+      /* ---------- 登場人物 ---------- */
+      .chars-group {
+        margin: 1.4rem 0 .55rem;
+        font-family: "Noto Serif JP", serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: .3rem;
+      }
+      .char-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: .85rem 1.05rem .95rem;
+        margin-bottom: .6rem;
+      }
+      .char-card h4 { margin: 0; font-family: "Noto Serif JP", serif; font-size: 1.12rem; font-weight: 700; }
+      .char-card h4 ruby rt { font-size: .5em; letter-spacing: 0; color: var(--ink-soft); }
+      .char-card .role {
+        display: inline-block;
+        margin-top: .3rem;
+        font-size: .78rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .1rem .6rem;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-weight: 700;
+      }
+      .char-card p { margin: .5rem 0 0; font-size: .93rem; }
+      .school-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: .85rem 1.05rem .95rem;
+        margin-bottom: .6rem;
+      }
+      .school-card h4 { margin: 0; font-family: "Noto Serif JP", serif; font-size: 1.05rem; font-weight: 700; }
+      .school-card h4 ruby rt { font-size: .5em; letter-spacing: 0; color: var(--ink-soft); }
+      .school-card p { margin: .45rem 0 0; font-size: .92rem; }
+
+      /* ---------- 登場本リストの絞り込み ---------- */
+      .filters { margin: .8rem 0 1rem; }
+      .filters .f-label { font-size: .8rem; color: var(--ink-soft); margin: .6rem 0 .3rem; }
+      .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+      .chip {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 999px;
+        font: inherit;
+        font-size: .82rem;
+        padding: .2rem .7rem;
+        cursor: pointer;
+        min-height: 2rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+      .filters select {
+        width: 100%;
+        font: inherit;
+        font-size: .95rem;
+        padding: .45rem .6rem;
+        border: 1px solid var(--line);
+        border-radius: .55rem;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .empty-note { color: var(--ink-soft); font-size: .92rem; margin: 1rem 0; }
+
+      /* ---------- 設定 ---------- */
+      .settings-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: 1rem 1.1rem 1.1rem;
+        margin-top: .8rem;
+      }
+      .settings-card label { display: block; font-size: .88rem; font-weight: 700; margin-bottom: .35rem; }
+      .settings-card input[type="password"], .settings-card input[type="text"] {
+        width: 100%;
+        font: inherit;
+        font-size: .95rem;
+        padding: .5rem .6rem;
+        border: 1px solid var(--line);
+        border-radius: .55rem;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .settings-card .hint { font-size: .8rem; color: var(--ink-soft); margin: .5rem 0 0; }
+      .settings-card .row { display: flex; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
+      .settings-card .row button {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: .55rem;
+        font: inherit;
+        font-size: .92rem;
+        padding: .45rem .9rem;
+        cursor: pointer;
+      }
+      .settings-card .row button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+      .settings-card .status { margin-top: .7rem; font-size: .88rem; }
+
+      .loading { padding: 2.5rem 0; text-align: center; color: var(--ink-soft); font-size: .95rem; }
+      .error-box {
+        margin-top: 1.2rem;
+        border: 1px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: .6rem;
+        padding: 1rem 1.1rem;
+        font-size: .92rem;
+      }
+
+      footer { margin-top: 2rem; font-size: .78rem; color: var(--ink-soft); }
+
+      /* ---------- トースト ---------- */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: max(1.1rem, env(safe-area-inset-bottom));
+        transform: translate(-50%, 1rem);
+        background: var(--ink);
+        color: var(--bg);
+        font-size: .9rem;
+        padding: .6rem 1rem;
+        border-radius: .55rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s, transform .25s;
+        max-width: min(92vw, 30rem);
+        text-align: center;
+        z-index: 10;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .progress > i, .toast, .book-card { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+    <!-- ================= 話の表示 ================= -->
+    <div id="view-story">
+      <div class="banner" id="banner" data-key="generic" role="img" aria-label="この話の舞台のバナー">
+        <img id="banner-img" alt="" hidden />
+      </div>
+
+      <div id="story-loading" class="loading">読み込み中…</div>
+      <div id="story-error" class="error-box" hidden></div>
+
+      <div id="story-main" hidden>
+        <div class="reader-frame">
+          <article class="prose" id="prose" tabindex="0" aria-label="縦書き本文"></article>
+          <button type="button" class="edge-tap next" id="edge-next" aria-label="次の画面へ（本文の左端）"></button>
+          <button type="button" class="edge-tap prev" id="edge-prev" aria-label="前の画面へ（本文の右端）"></button>
+        </div>
+
+        <div class="scroll-cue">
+          <span>ページ送りは左端タップで次へ ・ 右端タップで前へ（スワイプは離すとページの頭にそろいます）</span>
+          <span id="progress-label">0%</span>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+        <div class="pager">
+          <button type="button" id="btn-prev">→ 前の画面へ</button>
+          <button type="button" id="btn-next">次の画面へ ←</button>
+        </div>
+
+        <header class="head">
+          <h1 id="story-title"></h1>
+          <p class="ep-date" id="story-date"></p>
+        </header>
+
+        <div class="toolbar" aria-label="表示設定">
+          <span class="lbl" id="fs-label">文字</span>
+          <div class="group" role="group" aria-labelledby="fs-label">
+            <button type="button" data-size="1rem" aria-pressed="false">小</button>
+            <button type="button" data-size="1.125rem" aria-pressed="true">標準</button>
+            <button type="button" data-size="1.3rem" aria-pressed="false">大</button>
+          </div>
+          <button type="button" class="solo" id="btn-top">最初に戻る</button>
+        </div>
+
+        <h2 class="section-title" id="books-heading">今日出てきた本</h2>
+        <div id="episode-books"></div>
+
+        <h2 class="section-title">過去の話</h2>
+        <nav class="archive" aria-label="過去の話一覧">
+          <ul id="archive-list"></ul>
+          <p class="archive-note" id="archive-note"></p>
+        </nav>
+
+        <button type="button" class="page-link" id="link-books">
+          <span><span class="pl-main">登場本リスト</span><span class="pl-sub">これまでに登場した本の一覧（タグ・紹介した人で絞り込み）</span></span>
+          <span class="pl-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="page-link" id="link-chars">
+          <span><span class="pl-main">登場人物の設定</span><span class="pl-sub">部員・顧問・OBの紹介（初期設定のまま固定表示）</span></span>
+          <span class="pl-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="page-link" id="link-settings">
+          <span><span class="pl-main">設定</span><span class="pl-sub">「好ましい／好ましくない」をGitHubへ送るためのトークン設定</span></span>
+          <span class="pl-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <footer>
+          <p>県立汐見丘高等学校 ビブリオバトル部の物語です。登場する本はすべて実在します。</p>
+        </footer>
+      </div>
+    </div><!-- /view-story -->
+
+    <!-- ================= 登場本リスト ================= -->
+    <section id="view-books" hidden aria-label="登場本リスト">
+      <p class="back-row"><button type="button" class="back-link" data-back>← 話に戻る</button></p>
+      <h2 class="page-title">登場本リスト</h2>
+      <p class="page-sub">これまでの話に登場した本の台帳です。</p>
+      <div class="filters">
+        <p class="f-label">タグで絞り込む</p>
+        <div class="chip-row" id="tag-chips"></div>
+        <p class="f-label">紹介した人で絞り込む</p>
+        <select id="filter-person" aria-label="紹介した人で絞り込む"></select>
+      </div>
+      <div id="books-list"></div>
+      <p class="back-row"><button type="button" class="back-link" data-back>← 話に戻る</button></p>
+    </section>
+
+    <!-- ================= 登場人物の設定（初期設定のまま固定） ================= -->
+    <section id="view-chars" hidden aria-label="登場人物の設定">
+      <p class="back-row"><button type="button" class="back-link" data-back>← 話に戻る</button></p>
+      <h2 class="page-title">登場人物</h2>
+      <p class="page-sub">県立<ruby>汐見丘<rt>しおみおか</rt></ruby>高等学校 ビブリオバトル部</p>
+
+      <h3 class="chars-group">部員</h3>
+
+      <div class="char-card">
+        <h4><ruby>朝比奈<rt>あさひな</rt></ruby> <ruby>澪<rt>みお</rt></ruby></h4>
+        <span class="role">3年・部長</span>
+        <p>黒髪ロングストレートに大きな赤リボン。成績優秀な仕切り屋で、口調は丁寧だが本の話になると早口になる。好きなジャンルはSF。実家は小さな書店。</p>
+      </div>
+
+      <div class="char-card">
+        <h4><ruby>桐生<rt>きりゅう</rt></ruby> <ruby>蒼真<rt>そうま</rt></ruby></h4>
+        <span class="role">3年</span>
+        <p>長身で眼鏡。物静かで辛口のツッコミ役。歴史・伝記などのノンフィクションが中心。実家は和菓子屋で甘いもの好き。</p>
+      </div>
+
+      <div class="char-card">
+        <h4><ruby>南雲<rt>なぐも</rt></ruby> <ruby>晴太<rt>はるた</rt></ruby></h4>
+        <span class="role">2年・副部長</span>
+        <p>騒がしいムードメーカーで、月1回バトルの自称司会者。ミステリ好きだが推理はだいたい外れる。姉が2人いる。</p>
+      </div>
+
+      <div class="char-card">
+        <h4><ruby>花咲<rt>はなさき</rt></ruby> つむぎ</h4>
+        <span class="role">2年</span>
+        <p>栗色のゆるいツインテールに花の髪留め。恋愛小説と詩が好きで、他人の恋愛を妄想して騒ぐトラブルメーカー。実家は花屋。</p>
+      </div>
+
+      <div class="char-card">
+        <h4><ruby>星野<rt>ほしの</rt></ruby> りんね</h4>
+        <span class="role">1年</span>
+        <p>色素の薄い髪に星のピン。科学ノンフィクションとSFが好きな宇宙オタクで、早口の解説が止まらない。</p>
+      </div>
+
+      <div class="char-card">
+        <h4><ruby>雨宮<rt>あまみや</rt></ruby> ゆらら</h4>
+        <span class="role">1年</span>
+        <p>小柄で眠そうな黒髪ボブ。クマのしおりを持ち歩く。怪談・民俗学が好きで、淡々と怖い話をする。大舞台でも動じない。</p>
+      </div>
+
+      <div class="char-card">
+        <h4><ruby>月島<rt>つきしま</rt></ruby> <ruby>駿<rt>しゅん</rt></ruby></h4>
+        <span class="role">1年</span>
+        <p>内気な新人でファンタジー一筋。元陸上部で足は速いが、発表になると声が小さくなる。</p>
+      </div>
+
+      <h3 class="chars-group">顧問・元顧問・OB</h3>
+
+      <div class="char-card">
+        <h4><ruby>佐倉<rt>さくら</rt></ruby> <ruby>美咲<rt>みさき</rt></ruby></h4>
+        <span class="role">顧問・国語教師（27歳）</span>
+        <p>親しみやすいが、締切と予算には厳しい。学生時代に自分もビブリオバトルに出ていた。</p>
+      </div>
+
+      <div class="char-card">
+        <h4><ruby>岩淵<rt>いわぶち</rt></ruby> <ruby>厳三<rt>げんぞう</rt></ruby></h4>
+        <span class="role">元顧問（68歳）</span>
+        <p>元国語教師で頑固。「今の本は軽い」が口癖だが、持ち込む古典は毎回すごい。</p>
+      </div>
+
+      <div class="char-card">
+        <h4><ruby>藤堂<rt>とうどう</rt></ruby> <ruby>蓮<rt>れん</rt></ruby></h4>
+        <span class="role">OB（20歳・大学生）</span>
+        <p>初代チャンプ。飄々としていて茶化し役だが、たまに鋭い一言で場を変える。</p>
+      </div>
+
+      <h3 class="chars-group">学校</h3>
+
+      <div class="school-card">
+        <h4>県立 <ruby>汐見丘<rt>しおみおか</rt></ruby>高等学校</h4>
+        <p>海の見える丘の上の普通の県立高校。ビブリオバトル部は図書館棟奥の旧視聴覚室が部室。</p>
+      </div>
+
+      <h3 class="chars-group">相手校（県高校ビブリオバトル選手権ほか）</h3>
+
+      <div class="school-card">
+        <h4>私立 <ruby>青桐<rt>あおぎり</rt></ruby>学園高等学校</h4>
+        <p>県内最強の常連進学校。大会で立ちはだかる壁。3年・<ruby>氷室<rt>ひむろ</rt></ruby> <ruby>梓<rt>あずさ</rt></ruby>は連覇中のチャンプで、澪の好敵手。</p>
+      </div>
+      <div class="school-card">
+        <h4>県立 <ruby>港南<rt>こうなん</rt></ruby>高等学校</h4>
+        <p>近隣の公立。練習試合もする仲の良いライバル。2年・<ruby>潮田<rt>しおた</rt></ruby> <ruby>波留<rt>はる</rt></ruby>は晴太と同タイプのムードメーカー。</p>
+      </div>
+      <div class="school-card">
+        <h4>私立 <ruby>白帆<rt>しらほ</rt></ruby>女子高等学校</h4>
+        <p>女子校。恋愛小説と詩歌に強い。</p>
+      </div>
+      <div class="school-card">
+        <h4>県立 <ruby>山吹<rt>やまぶき</rt></ruby>工業高等学校</h4>
+        <p>工業高校。理系ノンフィクションと実用書で勝負する異色の相手。りんねと話が合う。</p>
+      </div>
+      <div class="school-card">
+        <h4>私立 <ruby>鴎文館<rt>おうぶんかん</rt></ruby>高等学校</h4>
+        <p>中高一貫の進学校。古典・教養系が厚く、元顧問・岩淵と縁がある。</p>
+      </div>
+
+      <p class="back-row"><button type="button" class="back-link" data-back>← 話に戻る</button></p>
+    </section>
+
+    <!-- ================= 設定 ================= -->
+    <section id="view-settings" hidden aria-label="設定">
+      <p class="back-row"><button type="button" class="back-link" data-back>← 話に戻る</button></p>
+      <h2 class="page-title">設定</h2>
+      <p class="page-sub">「好ましい／好ましくない」の評価をGitHubへ送るための設定です。</p>
+      <div class="settings-card">
+        <label for="pat-input">GitHub Fine-grained PAT（bibliobattle リポジトリ限定）</label>
+        <input type="password" id="pat-input" autocomplete="off" placeholder="github_pat_…" />
+        <p class="hint">トークンはこのブラウザの localStorage にだけ保存され、GitHub API への送信以外には使いません。未設定のあいだに付けた評価はこの端末に保留され、設定後にまとめて送れます。</p>
+        <div class="row">
+          <button type="button" class="primary" id="pat-save">保存して保留分を送る</button>
+          <button type="button" id="pat-clear">トークンを消す</button>
+          <button type="button" id="fb-flush">保留分を今すぐ送る</button>
+        </div>
+        <p class="status" id="settings-status"></p>
+      </div>
+      <p class="back-row"><button type="button" class="back-link" data-back>← 話に戻る</button></p>
+    </section>
+
+    </div><!-- /wrap -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ================= 共通 ================= */
+        var OWNER = 'mbrbjjkb-jpg';
+        var REPO = 'bibliobattle';
+        var API = 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/data/feedback.json';
+
+        var toast = document.getElementById('toast');
+        var toastTimer = null;
+        function showToast(msg) {
+          toast.textContent = msg;
+          toast.classList.add('show');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2800);
+        }
+        function esc(s) {
+          return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function fetchJSON(url) {
+          return fetch(url, { cache: 'no-store' }).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          });
+        }
+
+        /* ================= 画面切り替え ================= */
+        var views = {
+          story: document.getElementById('view-story'),
+          books: document.getElementById('view-books'),
+          chars: document.getElementById('view-chars'),
+          settings: document.getElementById('view-settings')
+        };
+        function showView(name) {
+          Object.keys(views).forEach(function (k) { views[k].hidden = k !== name; });
+          window.scrollTo({ top: 0 });
+          if (name === 'story') setTimeout(refit, 30);
+        }
+        document.getElementById('link-books').addEventListener('click', function () { showView('books'); });
+        document.getElementById('link-chars').addEventListener('click', function () { showView('chars'); });
+        document.getElementById('link-settings').addEventListener('click', function () { updateSettingsStatus(); showView('settings'); });
+        document.querySelectorAll('[data-back]').forEach(function (btn) {
+          btn.addEventListener('click', function () { showView('story'); });
+        });
+
+        /* ================= 本文マークアップ =================
+           段落は文字列の配列。段落内の記法：
+           ・[[book:<id>]] … その本へのリンク＋Amazon評価★に置換される
+           ・{漢字|かな} … ルビ
+           ・半角数字の並び … 自動で縦中横（tcy）になる
+           ・段落が「＊」だけ … 場面転換の印（.scene）
+           末尾には終わりの縦線（.end-mark）と末尾スペーサが自動で付く */
+        function renderInline(text, booksById) {
+          var stored = [];
+          var h = esc(text);
+          h = h.replace(/\[\[book:([A-Za-z0-9_-]+)\]\]/g, function (m, id) {
+            var b = booksById[id];
+            if (!b) return m;
+            var r = b.amazonRating != null
+              ? '<span class="rating">★<span class="tcy">' + esc(b.amazonRating) + '</span></span>' : '';
+            stored.push('<a class="book-link" href="#" data-book-link="' + esc(id) + '">『' + esc(b.title) + '』</a>' + r);
+            /* プレースホルダの添字は数字だと後の縦中横変換に巻き込まれるため英字で符号化する */
+            var code = String(stored.length - 1).replace(/[0-9]/g, function (d) { return 'abcdefghij'[Number(d)]; });
+            return '\u0001' + code + '\u0002';
+          });
+          h = h.replace(/\{([^|{}]+)\|([^|{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+          h = h.replace(/[0-9]+(?:\.[0-9]+)?/g, '<span class="tcy">$&</span>');
+          h = h.replace(/\u0001([a-j]+)\u0002/g, function (m, code) {
+            var idx = Number(code.replace(/[a-j]/g, function (c) { return String('abcdefghij'.indexOf(c)); }));
+            return stored[idx];
+          });
+          return h;
+        }
+
+        /* ================= 本カード ================= */
+        function stars(r) {
+          if (r == null) return '';
+          var f = Math.max(0, Math.min(5, Math.round(Number(r))));
+          var s = '';
+          for (var i = 0; i < 5; i++) s += i < f ? '★' : '☆';
+          return s;
+        }
+        function buildBookCard(b) {
+          var card = document.createElement('section');
+          card.className = 'book-card';
+          card.id = 'book-card-' + b.id;
+          var authorLine = esc(b.author || '');
+          if (b.publisher) authorLine += (authorLine ? '／' : '') + esc(b.publisher);
+          var meta = '';
+          if (b.amazonRating != null) {
+            meta = '<span class="stars" aria-hidden="true">' + stars(b.amazonRating) + '</span>' +
+                   '<span class="score">' + esc(b.amazonRating) + '</span>';
+          }
+          var src = '';
+          if (b.introducedBy) src += '紹介：' + esc(b.introducedBy);
+          if (b.route) src += (src ? '／' : '') + esc(b.route);
+          var tags = (b.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
+          card.innerHTML =
+            '<h3>' + esc(b.title) + '</h3>' +
+            (authorLine ? '<p class="author">' + authorLine + '</p>' : '') +
+            (meta ? '<div class="meta">' + meta + '</div>' : '') +
+            (src ? '<p class="src">' + src + '</p>' : '') +
+            (tags ? '<div class="tags">' + tags + '</div>' : '') +
+            (b.intro ? '<p class="intro">' + esc(b.intro) + '</p>' : '') +
+            '<div class="feedback" role="group" aria-label="この本への評価">' +
+              '<button type="button" data-fb="like" data-book="' + esc(b.id) + '" aria-pressed="false">好ましい</button>' +
+              '<button type="button" data-fb="dislike" data-book="' + esc(b.id) + '" aria-pressed="false">好ましくない</button>' +
+            '</div>' +
+            '<p class="fb-note" data-fb-note="' + esc(b.id) + '"></p>' +
+            '<div class="ext-links">' +
+              (b.amazonUrl ? '<a href="' + esc(b.amazonUrl) + '" target="_blank" rel="noopener">Amazonで見る</a>' : '') +
+              (b.bookmeterUrl ? '<a href="' + esc(b.bookmeterUrl) + '" target="_blank" rel="noopener">読書メーターで見る</a>' : '') +
+            '</div>';
+          return card;
+        }
+
+        /* ================= リーダー（テストページで実機確認済みの実装を移植） ================= */
+        var prose = document.getElementById('prose');
+        var bar = document.getElementById('progress-bar');
+        var label = document.getElementById('progress-label');
+        var spacer = null;
+
+        var scrollModel = 'negative';
+        function maxScroll() {
+          return Math.max(1, prose.scrollWidth - prose.clientWidth);
+        }
+        function detectScrollModel() {
+          if (prose.scrollWidth - prose.clientWidth <= 0) return;
+          var orig = prose.scrollLeft;
+          prose.scrollLeft = 1;
+          scrollModel = prose.scrollLeft > 0 ? 'positive' : 'negative';
+          prose.scrollLeft = orig;
+        }
+        function scrolledDist() {
+          var m = maxScroll();
+          var d = scrollModel === 'positive' ? m - prose.scrollLeft : -prose.scrollLeft;
+          return Math.min(m, Math.max(0, d));
+        }
+        function distToLeft(dist) {
+          var m = maxScroll();
+          dist = Math.min(m, Math.max(0, dist));
+          return scrollModel === 'positive' ? m - dist : -dist;
+        }
+        function setDist(dist) {
+          prose.scrollLeft = distToLeft(dist);
+          updateProgress();
+        }
+        function updateProgress() {
+          var m = maxScroll();
+          var ratio = Math.min(1, Math.max(0, scrolledDist() / m));
+          bar.style.width = (ratio * 100).toFixed(1) + '%';
+          label.textContent = Math.round(ratio * 100) + '%';
+        }
+        var currentPage = 0;
+        var snapTimer = null;
+        var programmatic = false;
+
+        function pitchPx() { return parseFloat(getComputedStyle(prose).lineHeight); }
+        function stepPx() { return prose.clientWidth; }
+        function pageCount() {
+          var s = stepPx();
+          if (!s) return 1;
+          return Math.max(1, Math.round(maxScroll() / s) + 1);
+        }
+        function fitReader() {
+          if (!spacer) return;
+          spacer.style.width = '0px';
+          prose.style.width = '';
+          var pitch = pitchPx();
+          var sideInset = 38.4;
+          var cols = Math.max(1, Math.floor((prose.clientWidth - sideInset) / pitch));
+          prose.style.width = (cols * pitch) + 'px';
+          var s = stepPx();
+          if (s > 0) {
+            var m = maxScroll();
+            var extra = (s - (m % s)) % s;
+            spacer.style.width = extra + 'px';
+          }
+        }
+        function goToPage(page) {
+          var count = pageCount();
+          currentPage = Math.min(count - 1, Math.max(0, page));
+          programmatic = true;
+          setDist(currentPage * stepPx());
+          setTimeout(function () { programmatic = false; }, 80);
+        }
+        var firstBookId = null;
+        function goToBookFeedback() {
+          var heading = document.getElementById('books-heading');
+          var cardEl = firstBookId ? document.getElementById('book-card-' + firstBookId) : null;
+          var target = cardEl || heading;
+          if (!target) return;
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          if (cardEl) {
+            cardEl.classList.add('flash');
+            setTimeout(function () { cardEl.classList.remove('flash'); }, 1600);
+            var likeBtn = cardEl.querySelector('[data-fb="like"]');
+            if (likeBtn) {
+              setTimeout(function () {
+                try { likeBtn.focus({ preventScroll: true }); } catch (e) { likeBtn.focus(); }
+              }, reduce ? 60 : 480);
+            }
+          }
+        }
+        function pageTurn(forward) {
+          if (forward && currentPage >= pageCount() - 1) {
+            goToBookFeedback();
+            return;
+          }
+          goToPage(currentPage + (forward ? 1 : -1));
+        }
+        function snapToPage() {
+          var s = stepPx();
+          if (!s) return;
+          var d = scrolledDist();
+          var page = Math.round(d / s);
+          if (page !== currentPage || Math.abs(d - page * s) > 0.5) goToPage(page);
+        }
+        prose.addEventListener('scroll', function () {
+          updateProgress();
+          if (programmatic) return;
+          if (snapTimer) clearTimeout(snapTimer);
+          snapTimer = setTimeout(snapToPage, 140);
+        }, { passive: true });
+        if ('onscrollend' in window) {
+          prose.addEventListener('scrollend', function () {
+            if (programmatic) return;
+            if (snapTimer) clearTimeout(snapTimer);
+            snapToPage();
+          });
+        }
+        function refit() {
+          if (!spacer) return;
+          fitReader();
+          detectScrollModel();
+          goToPage(currentPage);
+          updateProgress();
+        }
+        window.addEventListener('resize', refit);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(refit);
+        }
+        document.getElementById('btn-top').addEventListener('click', function () {
+          goToPage(0);
+          prose.focus({ preventScroll: true });
+        });
+        document.getElementById('btn-next').addEventListener('click', function () { pageTurn(true); });
+        document.getElementById('btn-prev').addEventListener('click', function () { pageTurn(false); });
+        document.getElementById('edge-next').addEventListener('click', function () { pageTurn(true); });
+        document.getElementById('edge-prev').addEventListener('click', function () { pageTurn(false); });
+
+        /* 文字サイズ切替 */
+        var sizeBtns = document.querySelectorAll('[data-size]');
+        sizeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.documentElement.style.setProperty('--prose-size', btn.getAttribute('data-size'));
+            sizeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+            setTimeout(refit, 60);
+          });
+        });
+
+        /* タイトルは必ず1行に収める */
+        var titleEl = document.getElementById('story-title');
+        function fitTitle() {
+          if (!titleEl.textContent) return;
+          var base = 24.8;
+          var min = 13;
+          var size = base;
+          titleEl.style.fontSize = size + 'px';
+          while (titleEl.scrollWidth > titleEl.clientWidth && size > min) {
+            size -= 0.5;
+            titleEl.style.fontSize = size + 'px';
+          }
+        }
+        window.addEventListener('resize', fitTitle);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+
+        /* 本文中の本リンク → その本のカードへ */
+        prose.addEventListener('click', function (e) {
+          var a = e.target.closest ? e.target.closest('[data-book-link]') : null;
+          if (!a) return;
+          e.preventDefault();
+          var cardEl = document.getElementById('book-card-' + a.getAttribute('data-book-link'));
+          if (!cardEl) return;
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          cardEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          cardEl.classList.add('flash');
+          setTimeout(function () { cardEl.classList.remove('flash'); }, 1600);
+        });
+
+        /* ================= 評価（好ましい／好ましくない） =================
+           評価は localStorage に即時保存し、PAT が設定されていれば
+           GitHub の data/feedback.json へ書き戻す。未設定時は端末に保留し、
+           設定後にまとめて送る */
+        function lsGet(key, fallback) {
+          try {
+            var v = localStorage.getItem(key);
+            return v ? JSON.parse(v) : fallback;
+          } catch (e) { return fallback; }
+        }
+        function lsSet(key, val) {
+          try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+        function getPAT() {
+          try { return localStorage.getItem('bb_pat') || ''; } catch (e) { return ''; }
+        }
+        var remoteFb = {};                       /* data/feedback.json の内容（表示用） */
+        var localFb = lsGet('bb_fb_local', {});  /* この端末での評価（'' は取り消し） */
+        var syncedFb = lsGet('bb_fb_synced', {});/* 最後に GitHub へ送れた時点の状態 */
+
+        function effectiveFb(bookId) {
+          if (Object.prototype.hasOwnProperty.call(localFb, bookId)) {
+            return localFb[bookId] || null;
+          }
+          return remoteFb[bookId] || null;
+        }
+        function pendingCount() {
+          var n = 0;
+          Object.keys(localFb).forEach(function (k) {
+            if ((localFb[k] || null) !== (syncedFb[k] || null)) n++;
+          });
+          return n;
+        }
+        function refreshFeedbackUI() {
+          document.querySelectorAll('[data-fb]').forEach(function (btn) {
+            var id = btn.getAttribute('data-book');
+            var kind = btn.getAttribute('data-fb');
+            btn.setAttribute('aria-pressed', effectiveFb(id) === kind ? 'true' : 'false');
+          });
+          document.querySelectorAll('[data-fb-note]').forEach(function (el) {
+            var id = el.getAttribute('data-fb-note');
+            var pending = Object.prototype.hasOwnProperty.call(localFb, id) &&
+              (localFb[id] || null) !== (syncedFb[id] || null);
+            if (!pending) { el.textContent = ''; return; }
+            el.textContent = getPAT()
+              ? 'GitHubへの保存がまだ完了していません（設定画面から再送できます）'
+              : 'トークン未設定のため、この端末に保留しています（設定画面から送れます）';
+          });
+        }
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest ? e.target.closest('[data-fb]') : null;
+          if (!btn) return;
+          var id = btn.getAttribute('data-book');
+          var kind = btn.getAttribute('data-fb');
+          localFb[id] = effectiveFb(id) === kind ? '' : kind;
+          lsSet('bb_fb_local', localFb);
+          refreshFeedbackUI();
+          if (localFb[id] === 'like') showToast('「好ましい」を付けました');
+          else if (localFb[id] === 'dislike') showToast('「好ましくない」を付けました');
+          else showToast('評価を取り消しました');
+          syncFeedback(false);
+        });
+
+        function b64encode(str) {
+          var bytes = new TextEncoder().encode(str);
+          var bin = '';
+          bytes.forEach(function (b) { bin += String.fromCharCode(b); });
+          return btoa(bin);
+        }
+        function b64decode(b64) {
+          var bin = atob(String(b64).replace(/\s/g, ''));
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return new TextDecoder().decode(bytes);
+        }
+        var syncing = false;
+        function syncFeedback(manual) {
+          var pat = getPAT();
+          if (!pat) {
+            if (manual) showToast('トークンが未設定です。評価はこの端末に保留されています');
+            updateSettingsStatus();
+            return Promise.resolve(false);
+          }
+          if (syncing) return Promise.resolve(false);
+          if (pendingCount() === 0) {
+            if (manual) showToast('保留中の評価はありません');
+            return Promise.resolve(true);
+          }
+          syncing = true;
+          var headers = {
+            'Authorization': 'Bearer ' + pat,
+            'Accept': 'application/vnd.github+json',
+            'Content-Type': 'application/json'
+          };
+          return fetch(API + '?ref=main', { headers: headers })
+            .then(function (r) {
+              if (r.status === 404) return { sha: null, data: {} };
+              if (!r.ok) throw new Error('GET ' + r.status);
+              return r.json().then(function (j) {
+                return { sha: j.sha, data: JSON.parse(b64decode(j.content || '')) };
+              });
+            })
+            .then(function (cur) {
+              var merged = cur.data || {};
+              Object.keys(localFb).forEach(function (k) {
+                if (localFb[k]) merged[k] = localFb[k];
+                else delete merged[k];
+              });
+              var body = {
+                message: 'feedback: 評価を更新',
+                content: b64encode(JSON.stringify(merged, null, 2) + '\n'),
+                branch: 'main'
+              };
+              if (cur.sha) body.sha = cur.sha;
+              return fetch(API, { method: 'PUT', headers: headers, body: JSON.stringify(body) })
+                .then(function (r) {
+                  if (!r.ok) throw new Error('PUT ' + r.status);
+                  return merged;
+                });
+            })
+            .then(function (merged) {
+              remoteFb = merged;
+              syncedFb = {};
+              Object.keys(localFb).forEach(function (k) {
+                if (merged[k]) syncedFb[k] = merged[k];
+              });
+              lsSet('bb_fb_synced', syncedFb);
+              syncing = false;
+              refreshFeedbackUI();
+              updateSettingsStatus();
+              showToast('評価をGitHubへ保存しました');
+              return true;
+            })
+            .catch(function (err) {
+              syncing = false;
+              refreshFeedbackUI();
+              updateSettingsStatus();
+              showToast('GitHubへの保存に失敗しました（' + err.message + '）。評価は端末に保留されています');
+              return false;
+            });
+        }
+
+        /* ================= 設定画面 ================= */
+        var patInput = document.getElementById('pat-input');
+        var settingsStatus = document.getElementById('settings-status');
+        function updateSettingsStatus() {
+          if (!settingsStatus) return;
+          var pat = getPAT();
+          var n = pendingCount();
+          settingsStatus.textContent =
+            (pat ? 'トークン：設定済み' : 'トークン：未設定（評価はこの端末に保留されます）') +
+            '／保留中の評価：' + n + '件';
+        }
+        document.getElementById('pat-save').addEventListener('click', function () {
+          var v = patInput.value.trim();
+          if (v) {
+            try { localStorage.setItem('bb_pat', v); } catch (e) {}
+            showToast('トークンを保存しました');
+          }
+          updateSettingsStatus();
+          syncFeedback(false);
+        });
+        document.getElementById('pat-clear').addEventListener('click', function () {
+          try { localStorage.removeItem('bb_pat'); } catch (e) {}
+          patInput.value = '';
+          updateSettingsStatus();
+          refreshFeedbackUI();
+          showToast('トークンを消しました');
+        });
+        document.getElementById('fb-flush').addEventListener('click', function () {
+          syncFeedback(true);
+        });
+
+        /* ================= 話の読み込みと表示 ================= */
+        var episodeIndex = [];
+        var currentDate = null;
+        var ledgerBooks = [];
+
+        function renderArchive() {
+          var ul = document.getElementById('archive-list');
+          var note = document.getElementById('archive-note');
+          ul.innerHTML = '';
+          var past = episodeIndex.filter(function (e) { return e.date !== currentDate; });
+          past.forEach(function (e) {
+            var li = document.createElement('li');
+            var a = document.createElement('a');
+            a.href = '#';
+            a.innerHTML = '<span class="date">' + esc(e.date) + '</span><span class="ttl">' + esc(e.title) + '</span>';
+            a.addEventListener('click', function (ev) {
+              ev.preventDefault();
+              loadEpisode(e.date);
+              window.scrollTo({ top: 0 });
+            });
+            li.appendChild(a);
+            ul.appendChild(li);
+          });
+          note.textContent = past.length ? '' : 'まだ過去の話はありません。';
+        }
+
+        function renderEpisode(ep) {
+          currentDate = ep.date;
+          document.title = ep.title + ' | ビブリオバトル部';
+          titleEl.textContent = ep.title;
+          document.getElementById('story-date').textContent = ep.date;
+
+          var banner = document.getElementById('banner');
+          var key = ep.banner || 'generic';
+          banner.setAttribute('data-key', key);
+          var img = document.getElementById('banner-img');
+          img.hidden = true;
+          img.onload = function () { img.hidden = false; };
+          img.onerror = function () { img.hidden = true; };
+          img.src = 'banners/' + key + '.jpg';
+
+          var booksById = {};
+          (ep.books || []).forEach(function (b) { booksById[b.id] = b; });
+          firstBookId = ep.books && ep.books.length ? ep.books[0].id : null;
+
+          prose.innerHTML = '';
+          (ep.body || []).forEach(function (para) {
+            var p = document.createElement('p');
+            if (String(para).trim() === '＊') {
+              p.className = 'scene';
+              p.textContent = '＊';
+            } else {
+              p.innerHTML = renderInline(para, booksById);
+            }
+            prose.appendChild(p);
+          });
+          var endp = document.createElement('p');
+          endp.className = 'end-mark';
+          endp.setAttribute('role', 'separator');
+          endp.setAttribute('aria-label', '話の終わり');
+          endp.innerHTML = '<span aria-hidden="true"></span>';
+          prose.appendChild(endp);
+          spacer = document.createElement('div');
+          spacer.className = 'end-spacer';
+          spacer.setAttribute('aria-hidden', 'true');
+          prose.appendChild(spacer);
+
+          var wrap = document.getElementById('episode-books');
+          wrap.innerHTML = '';
+          (ep.books || []).forEach(function (b) { wrap.appendChild(buildBookCard(b)); });
+
+          document.getElementById('story-loading').hidden = true;
+          document.getElementById('story-error').hidden = true;
+          document.getElementById('story-main').hidden = false;
+
+          refreshFeedbackUI();
+          renderArchive();
+          currentPage = 0;
+          fitTitle();
+          setTimeout(function () {
+            fitReader();
+            detectScrollModel();
+            currentPage = 0;
+            setDist(0);
+            updateProgress();
+          }, 30);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () { refit(); fitTitle(); });
+          }
+        }
+
+        function loadEpisode(date) {
+          document.getElementById('story-loading').hidden = false;
+          return fetchJSON('data/episodes/' + date + '.json')
+            .then(function (ep) { renderEpisode(ep); })
+            .catch(function (err) {
+              document.getElementById('story-loading').hidden = true;
+              var box = document.getElementById('story-error');
+              box.hidden = false;
+              box.textContent = '話の読み込みに失敗しました（' + err.message + '）。通信状態を確認して、ページを再読み込みしてください。';
+            });
+        }
+
+        /* ================= 登場本リスト ================= */
+        var activeTag = null;
+        function renderTagChips() {
+          var wrap = document.getElementById('tag-chips');
+          wrap.innerHTML = '';
+          var tags = [];
+          ledgerBooks.forEach(function (b) {
+            (b.tags || []).forEach(function (t) { if (tags.indexOf(t) < 0) tags.push(t); });
+          });
+          function chip(label, value) {
+            var c = document.createElement('button');
+            c.type = 'button';
+            c.className = 'chip';
+            c.textContent = label;
+            c.setAttribute('aria-pressed', activeTag === value ? 'true' : 'false');
+            c.addEventListener('click', function () {
+              activeTag = value;
+              renderTagChips();
+              renderBooksList();
+            });
+            wrap.appendChild(c);
+          }
+          chip('すべて', null);
+          tags.forEach(function (t) { chip(t, t); });
+        }
+        function renderPersonOptions() {
+          var sel = document.getElementById('filter-person');
+          var persons = [];
+          ledgerBooks.forEach(function (b) {
+            if (b.introducedBy && persons.indexOf(b.introducedBy) < 0) persons.push(b.introducedBy);
+          });
+          sel.innerHTML = '<option value="">すべての人</option>' +
+            persons.map(function (p) { return '<option value="' + esc(p) + '">' + esc(p) + '</option>'; }).join('');
+        }
+        function renderBooksList() {
+          var wrap = document.getElementById('books-list');
+          var person = document.getElementById('filter-person').value;
+          wrap.innerHTML = '';
+          var shown = 0;
+          ledgerBooks.forEach(function (b) {
+            if (activeTag && (b.tags || []).indexOf(activeTag) < 0) return;
+            if (person && b.introducedBy !== person) return;
+            wrap.appendChild(buildBookCard(b));
+            shown++;
+          });
+          if (!shown) {
+            wrap.innerHTML = '<p class="empty-note">条件に合う本はまだありません。</p>';
+          }
+          refreshFeedbackUI();
+        }
+        document.getElementById('filter-person').addEventListener('change', renderBooksList);
+
+        /* ================= 初期化 ================= */
+        if (getPAT()) patInput.value = getPAT();
+        Promise.all([
+          fetchJSON('data/index.json'),
+          fetchJSON('data/books.json').catch(function () { return { books: [] }; }),
+          fetchJSON('data/feedback.json').catch(function () { return {}; })
+        ]).then(function (res) {
+          episodeIndex = (res[0] || []).slice().sort(function (a, b) {
+            return a.date < b.date ? 1 : a.date > b.date ? -1 : 0;
+          });
+          ledgerBooks = (res[1] && res[1].books) || [];
+          remoteFb = res[2] || {};
+          renderTagChips();
+          renderPersonOptions();
+          renderBooksList();
+          updateSettingsStatus();
+          if (!episodeIndex.length) throw new Error('話がまだありません');
+          return loadEpisode(episodeIndex[0].date);
+        }).catch(function (err) {
+          document.getElementById('story-loading').hidden = true;
+          var box = document.getElementById('story-error');
+          box.hidden = false;
+          box.textContent = 'データの読み込みに失敗しました（' + err.message + '）。ページを再読み込みしてください。';
+        });
+      })();
+    </script>
+  </body>
+</html>
