@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>スクロール診断 | ビブリオバトル部</title>
+<style>
+  body {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 1rem;
+    background: #fdfaf3;
+    color: #222;
+  }
+  h1 { font-size: 1.3rem; margin: 0 0 .8rem; }
+  #results {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    background: #fff;
+    border: 2px solid #888;
+    border-radius: .5rem;
+    padding: .8rem 1rem;
+    word-break: break-all;
+  }
+  #results dt { font-weight: bold; margin-top: .5em; }
+  #results dt:first-child { margin-top: 0; }
+  #results dd { margin: 0 0 0 .5em; font-size: 1.3rem; }
+  .guide {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin: 1.2rem 0 .6rem;
+    font-weight: bold;
+  }
+  #btn-now {
+    font-size: 1.2rem;
+    padding: .8rem 1.2rem;
+    border-radius: .5rem;
+    border: 2px solid #555;
+    background: #ffe9a8;
+    width: 100%;
+  }
+  #now {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin: .6rem 0 1rem;
+    min-height: 2.6rem;
+  }
+  .scroller {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    height: 50vh;
+    padding: 1.4rem 0;
+    font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif;
+    font-size: 1.125rem;
+    line-height: 2.05;
+    letter-spacing: .05em;
+    line-break: strict;
+    overflow-wrap: break-word;
+    background: #fff;
+    border: 2px solid #888;
+    border-radius: .5rem;
+    box-sizing: border-box;
+  }
+  .scroller p { margin: 0; text-indent: 1em; }
+  .scroller p + p { margin-inline-start: 1.1em; }
+</style>
+</head>
+<body>
+  <h1>スクロール診断</h1>
+
+  <dl id="results">
+    <dt>ブラウザ情報</dt>
+    <dd id="r-ua">測定中…</dd>
+    <dt>横幅の測定（scrollWidth / clientWidth / 最大スクロール量）</dt>
+    <dd id="r-width">測定中…</dd>
+    <dt>初期位置の scrollLeft</dt>
+    <dd id="r-init">測定中…</dd>
+    <dt>scrollLeft に 1 を書いた直後の値</dt>
+    <dd id="r-p1">測定中…</dd>
+    <dt>scrollLeft に -1 を書いた直後の値</dt>
+    <dd id="r-m1">測定中…</dd>
+    <dt>scrollLeft に 999999 を書いた直後の値</dt>
+    <dd id="r-big">測定中…</dd>
+    <dt>scrollLeft に -999999 を書いた直後の値</dt>
+    <dd id="r-mbig">測定中…</dd>
+  </dl>
+
+  <p class="guide">下の文章を左へスワイプしてから、このボタンを押して表示される数字を教えてください。</p>
+  <button type="button" id="btn-now">現在の scrollLeft を表示</button>
+  <div id="now"></div>
+
+  <article class="scroller" id="scroller" aria-label="診断用ダミー本文">
+    <p>放課後の部室は、いつも少しだけ埃っぽい。西向きの窓から差し込む光が、本棚の背表紙を端から順に撫でていく。元は視聴覚室だったこの部屋に、今日も放課後の鐘とほぼ同時に、部員たちが集まってきた。</p>
+    <p>「ねえ見て、棚のいちばん上。先週までなかった本が増えてる」。一年の澪が椅子の上に背伸びをして、指先で一冊を引き抜いた。分厚い文庫だった。表紙には、古びた扉と猫の絵が描かれている。</p>
+    <p>部長の凪が湯呑みを両手で包んだまま言った。「それ、私が置いたの。ロバート・Ａ・ハインライン。夏への扉。一九五七年の作品で、ＳＦの古典中の古典だよ。猫のピートが、冬になると夏への扉を探す話」</p>
+    <p>「猫が出てくるんですか」「出てくる。主人公は冷凍睡眠で三十年後の未来へ行ってね。……あらすじはここまでにしとく。言い過ぎると澪が怒るから」「怒りませんけど、先に結末だけは言わないでくださいね」</p>
+    <p>澪が笑って、文庫を胸の前で抱えた。その様子を、窓際で本を開いていた副部長の晴太が、顔を上げずに聞いている。彼は二年生で、部の渉外担当。先月の地区大会では、チャンプ本を相手校に一票差で持っていかれたことを、まだ少し引きずっている。</p>
+    <p>「で、今月の月例バトル、どうする」。晴太がようやく顔を上げた。「相手は青桐だぞ。去年の優勝校だ」「分かってる」。凪は頷いた。「だからこそ、今年は本の選び方から変える。みんなが知らない本を持ってくること。ただし、面白さは保証付きでね」</p>
+    <p>放課後の部室は、いつも少しだけ埃っぽい。西向きの窓から差し込む光が、本棚の背表紙を端から順に撫でていく。元は視聴覚室だったこの部屋に、今日も放課後の鐘とほぼ同時に、部員たちが集まってきた。</p>
+    <p>「ねえ見て、棚のいちばん上。先週までなかった本が増えてる」。一年の澪が椅子の上に背伸びをして、指先で一冊を引き抜いた。分厚い文庫だった。表紙には、古びた扉と猫の絵が描かれている。</p>
+    <p>部長の凪が湯呑みを両手で包んだまま言った。「それ、私が置いたの。ロバート・Ａ・ハインライン。夏への扉。一九五七年の作品で、ＳＦの古典中の古典だよ。猫のピートが、冬になると夏への扉を探す話」</p>
+    <p>「猫が出てくるんですか」「出てくる。主人公は冷凍睡眠で三十年後の未来へ行ってね。……あらすじはここまでにしとく。言い過ぎると澪が怒るから」「怒りませんけど、先に結末だけは言わないでくださいね」</p>
+    <p>澪が笑って、文庫を胸の前で抱えた。その様子を、窓際で本を開いていた副部長の晴太が、顔を上げずに聞いている。彼は二年生で、部の渉外担当。先月の地区大会では、チャンプ本を相手校に一票差で持っていかれたことを、まだ少し引きずっている。</p>
+    <p>「で、今月の月例バトル、どうする」。晴太がようやく顔を上げた。「相手は青桐だぞ。去年の優勝校だ」「分かってる」。凪は頷いた。「だからこそ、今年は本の選び方から変える。みんなが知らない本を持ってくること。ただし、面白さは保証付きでね」</p>
+    <p>放課後の部室は、いつも少しだけ埃っぽい。西向きの窓から差し込む光が、本棚の背表紙を端から順に撫でていく。元は視聴覚室だったこの部屋に、今日も放課後の鐘とほぼ同時に、部員たちが集まってきた。</p>
+    <p>「ねえ見て、棚のいちばん上。先週までなかった本が増えてる」。一年の澪が椅子の上に背伸びをして、指先で一冊を引き抜いた。分厚い文庫だった。表紙には、古びた扉と猫の絵が描かれている。</p>
+    <p>部長の凪が湯呑みを両手で包んだまま言った。「それ、私が置いたの。ロバート・Ａ・ハインライン。夏への扉。一九五七年の作品で、ＳＦの古典中の古典だよ。猫のピートが、冬になると夏への扉を探す話」</p>
+    <p>「猫が出てくるんですか」「出てくる。主人公は冷凍睡眠で三十年後の未来へ行ってね。……あらすじはここまでにしとく。言い過ぎると澪が怒るから」「怒りませんけど、先に結末だけは言わないでくださいね」</p>
+    <p>澪が笑って、文庫を胸の前で抱えた。その様子を、窓際で本を開いていた副部長の晴太が、顔を上げずに聞いている。彼は二年生で、部の渉外担当。先月の地区大会では、チャンプ本を相手校に一票差で持っていかれたことを、まだ少し引きずっている。</p>
+    <p>「で、今月の月例バトル、どうする」。晴太がようやく顔を上げた。「相手は青桐だぞ。去年の優勝校だ」「分かってる」。凪は頷いた。「だからこそ、今年は本の選び方から変える。みんなが知らない本を持ってくること。ただし、面白さは保証付きでね」</p>
+    <p>放課後の部室は、いつも少しだけ埃っぽい。西向きの窓から差し込む光が、本棚の背表紙を端から順に撫でていく。元は視聴覚室だったこの部屋に、今日も放課後の鐘とほぼ同時に、部員たちが集まってきた。</p>
+    <p>「ねえ見て、棚のいちばん上。先週までなかった本が増えてる」。一年の澪が椅子の上に背伸びをして、指先で一冊を引き抜いた。分厚い文庫だった。表紙には、古びた扉と猫の絵が描かれている。</p>
+    <p>部長の凪が湯呑みを両手で包んだまま言った。「それ、私が置いたの。ロバート・Ａ・ハインライン。夏への扉。一九五七年の作品で、ＳＦの古典中の古典だよ。猫のピートが、冬になると夏への扉を探す話」</p>
+    <p>「猫が出てくるんですか」「出てくる。主人公は冷凍睡眠で三十年後の未来へ行ってね。……あらすじはここまでにしとく。言い過ぎると澪が怒るから」「怒りませんけど、先に結末だけは言わないでくださいね」</p>
+    <p>澪が笑って、文庫を胸の前で抱えた。その様子を、窓際で本を開いていた副部長の晴太が、顔を上げずに聞いている。彼は二年生で、部の渉外担当。先月の地区大会では、チャンプ本を相手校に一票差で持っていかれたことを、まだ少し引きずっている。</p>
+    <p>「で、今月の月例バトル、どうする」。晴太がようやく顔を上げた。「相手は青桐だぞ。去年の優勝校だ」「分かってる」。凪は頷いた。「だからこそ、今年は本の選び方から変える。みんなが知らない本を持ってくること。ただし、面白さは保証付きでね」</p>
+    <p>放課後の部室は、いつも少しだけ埃っぽい。西向きの窓から差し込む光が、本棚の背表紙を端から順に撫でていく。元は視聴覚室だったこの部屋に、今日も放課後の鐘とほぼ同時に、部員たちが集まってきた。</p>
+    <p>「ねえ見て、棚のいちばん上。先週までなかった本が増えてる」。一年の澪が椅子の上に背伸びをして、指先で一冊を引き抜いた。分厚い文庫だった。表紙には、古びた扉と猫の絵が描かれている。</p>
+    <p>部長の凪が湯呑みを両手で包んだまま言った。「それ、私が置いたの。ロバート・Ａ・ハインライン。夏への扉。一九五七年の作品で、ＳＦの古典中の古典だよ。猫のピートが、冬になると夏への扉を探す話」</p>
+    <p>「猫が出てくるんですか」「出てくる。主人公は冷凍睡眠で三十年後の未来へ行ってね。……あらすじはここまでにしとく。言い過ぎると澪が怒るから」「怒りませんけど、先に結末だけは言わないでくださいね」</p>
+    <p>澪が笑って、文庫を胸の前で抱えた。その様子を、窓際で本を開いていた副部長の晴太が、顔を上げずに聞いている。彼は二年生で、部の渉外担当。先月の地区大会では、チャンプ本を相手校に一票差で持っていかれたことを、まだ少し引きずっている。</p>
+    <p>「で、今月の月例バトル、どうする」。晴太がようやく顔を上げた。「相手は青桐だぞ。去年の優勝校だ」「分かってる」。凪は頷いた。「だからこそ、今年は本の選び方から変える。みんなが知らない本を持ってくること。ただし、面白さは保証付きでね」</p>
+  </article>
+
+<script>
+  (function () {
+    var sc = document.getElementById('scroller');
+    function set(id, text) { document.getElementById(id).textContent = text; }
+    function measure() {
+      var init = sc.scrollLeft;
+      set('r-ua', navigator.userAgent);
+      set('r-width', sc.scrollWidth + ' / ' + sc.clientWidth + ' / ' + (sc.scrollWidth - sc.clientWidth));
+      set('r-init', String(init));
+      sc.scrollLeft = 1;
+      set('r-p1', String(sc.scrollLeft));
+      sc.scrollLeft = -1;
+      set('r-m1', String(sc.scrollLeft));
+      sc.scrollLeft = 999999;
+      set('r-big', String(sc.scrollLeft));
+      sc.scrollLeft = -999999;
+      set('r-mbig', String(sc.scrollLeft));
+      sc.scrollLeft = init;
+    }
+    if (document.readyState === 'complete') measure();
+    else window.addEventListener('load', measure);
+    document.getElementById('btn-now').addEventListener('click', function () {
+      document.getElementById('now').textContent = 'scrollLeft = ' + sc.scrollLeft;
+    });
+  })();
+</script>
+</body>
+</html>
