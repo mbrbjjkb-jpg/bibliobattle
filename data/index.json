@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-05",
+  "title": "土曜日の本屋、宇宙とバッタと",
+  "banner": "bookstore",
+  "books": [
+   "younenki-no-owari",
+   "batta-wo-taoshi-ni-africa-e"
+  ]
+ },
+ {
   "date": "2026-12-04",
   "title": "五万年目の死体と、新しい仲間",
   "banner": "clubroom",
