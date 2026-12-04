@@ -906,17 +906,22 @@
         }
         function detectScrollModel() {
           if (scrollModelKnown) return;
-          if (prose.scrollWidth - prose.clientWidth <= 0) return;
+          var m = prose.scrollWidth - prose.clientWidth;
+          if (m <= 0) return;
           var orig = prose.scrollLeft;
-          if (orig > 0) {
-            /* 自然な開始位置で既に正の値＝開始位置が最大値の逆向き型 */
+          if (orig > m / 2) {
+            /* 自然な開始位置で既に最大値付近＝開始位置が最大値の逆向き型 */
             scrollModel = 'positive';
             scrollModelKnown = true;
             return;
           }
-          prose.scrollLeft = 1;
-          /* 1が保持されれば0から正へ増える型（Firefox）、0へ戻れば負方向型（Chrome） */
-          scrollModel = prose.scrollLeft > 0 ? 'positive-inc' : 'negative';
+          prose.scrollLeft = 999999;
+          /* 大きな値が保持されれば0から正へ増える型（Firefox）、
+             0近辺にクランプされれば負方向型（Chrome／Brave）。
+             小さな値（1など）での判定はしない：Brave実機では正方向にも
+             約+0.41だけ書けてしまう癖があり、「1が保持されれば正の型」と
+             判定すると負方向型を誤判定するため、大きな値で試す */
+          scrollModel = prose.scrollLeft > m / 2 ? 'positive-inc' : 'negative';
           scrollModelKnown = true;
           prose.scrollLeft = orig;
         }
