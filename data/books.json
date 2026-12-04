@@ -1,1 +1,48 @@
-{"books":[{"amazonRating":4.6,"amazonUrl":"https://www.amazon.co.jp/s?k=%E5%A4%8F%E3%81%B8%E3%81%AE%E6%89%89+%E3%83%8F%E3%82%A4%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%B3","author":"ロバート・Ａ・ハインライン（著）／福島正実（訳）","bookmeterUrl":"https://bookmeter.com/search?keyword=%E5%A4%8F%E3%81%B8%E3%81%AE%E6%89%89","episodes":["2026-12-04"],"id":"door-into-summer","intro":"冬になると夏への扉を探す猫ピートと、冷凍睡眠で未来へ渡った技術者の物語。※テスト用のダミーデータです。","introducedBy":"高嶺 凪（テスト用ダミーの登場人物）","publisher":"早川書房","route":"部室の棚に置いてあった私物","tags":["SF","時間旅行","猫","古典"],"title":"夏への扉"}]}
+{
+ "books": [
+  {
+   "id": "inherit-the-stars",
+   "title": "星を継ぐもの（新版）",
+   "author": "ジェイムズ・P・ホーガン",
+   "publisher": "東京創元社",
+   "tags": [
+    "SF",
+    "ハードSF",
+    "謎解き",
+    "宇宙",
+    "海外文学",
+    "古典SF"
+   ],
+   "amazonRating": 4.4,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4488663311",
+   "bookmeterUrl": "https://bookmeter.com/books/21349138",
+   "introducedBy": "星野 りんね",
+   "route": "部員の紹介・貸し借り",
+   "intro": "月面で発見された、5万年前に死んだはずの宇宙飛行士の死体。科学者たちの議論と推理で謎に迫る、ハードSFの古典的名作。",
+   "episodes": [
+    "2026-12-04"
+   ]
+  },
+  {
+   "id": "ginga-no-katasumi",
+   "title": "銀河の片隅で科学夜話",
+   "author": "全卓樹",
+   "publisher": "朝日出版社",
+   "tags": [
+    "ノンフィクション",
+    "科学",
+    "エッセイ",
+    "宇宙"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4255011672",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E9%8A%80%E6%B2%B3%E3%81%AE%E7%89%87%E9%9A%85%E3%81%A7%E7%A7%91%E5%AD%A6%E5%A4%9C%E8%A9%B1",
+   "introducedBy": "朝比奈 澪",
+   "route": "書店で一目惚れ",
+   "intro": "物理学者が夜空を見上げながら語る、宇宙と科学のエッセイ集。読み終わると星の見え方が変わる、やさしい科学の本。",
+   "episodes": [
+    "2026-12-04"
+   ]
+  }
+ ]
+}

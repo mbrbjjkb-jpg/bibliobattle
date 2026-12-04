@@ -1,1 +1,11 @@
-[{"banner":"clubroom","books":["door-into-summer"],"date":"2026-12-04","title":"【テスト用ダミー】雨の日の部室と、読み直した名作"}]
+[
+ {
+  "date": "2026-12-04",
+  "title": "五万年目の死体と、新しい仲間",
+  "banner": "clubroom",
+  "books": [
+   "inherit-the-stars",
+   "ginga-no-katasumi"
+  ]
+ }
+]
