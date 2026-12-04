@@ -896,25 +896,44 @@
         var spacer = null;
 
         var scrollModel = 'negative';
+        var scrollModelKnown = false;
         function maxScroll() {
           return Math.max(1, prose.scrollWidth - prose.clientWidth);
         }
+        function resetScrollModel() {
+          scrollModel = 'negative';
+          scrollModelKnown = false;
+        }
         function detectScrollModel() {
+          if (scrollModelKnown) return;
           if (prose.scrollWidth - prose.clientWidth <= 0) return;
           var orig = prose.scrollLeft;
+          if (orig > 0) {
+            /* 自然な開始位置で既に正の値＝開始位置が最大値の逆向き型 */
+            scrollModel = 'positive';
+            scrollModelKnown = true;
+            return;
+          }
           prose.scrollLeft = 1;
-          scrollModel = prose.scrollLeft > 0 ? 'positive' : 'negative';
+          /* 1が保持されれば0から正へ増える型（Firefox）、0へ戻れば負方向型（Chrome） */
+          scrollModel = prose.scrollLeft > 0 ? 'positive-inc' : 'negative';
+          scrollModelKnown = true;
           prose.scrollLeft = orig;
         }
         function scrolledDist() {
           var m = maxScroll();
-          var d = scrollModel === 'positive' ? m - prose.scrollLeft : -prose.scrollLeft;
+          var d;
+          if (scrollModel === 'positive') d = m - prose.scrollLeft;
+          else if (scrollModel === 'positive-inc') d = prose.scrollLeft;
+          else d = -prose.scrollLeft;
           return Math.min(m, Math.max(0, d));
         }
         function distToLeft(dist) {
           var m = maxScroll();
           dist = Math.min(m, Math.max(0, dist));
-          return scrollModel === 'positive' ? m - dist : -dist;
+          if (scrollModel === 'positive') return m - dist;
+          if (scrollModel === 'positive-inc') return dist;
+          return -dist;
         }
         function setDist(dist) {
           prose.scrollLeft = distToLeft(dist);
@@ -1315,6 +1334,7 @@
           refreshFeedbackUI();
           renderArchive();
           currentPage = 0;
+          resetScrollModel();
           fitTitle();
           setTimeout(function () {
             fitReader();
