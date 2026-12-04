@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>ページ送り診断2 | ビブリオバトル部</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #f4f4f1;
+        --surface: #ffffff;
+        --ink: #23211d;
+        --ink-soft: #5c574d;
+        --line: #ddd8cc;
+        --accent: #9c3d2e;
+        --accent-ink: #ffffff;
+        --accent-soft: #f6e7e2;
+        --link: #1d5fa8;
+        --paper: #fdfcf9;
+        --paper-line: #e8e2d4;
+        --gold: #b8860b;
+        --shadow: 0 1px 3px rgba(30, 25, 15, .10), 0 6px 18px rgba(30, 25, 15, .06);
+        --prose-size: 1.125rem;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #171713;
+          --surface: #22221e;
+          --ink: #ece8de;
+          --ink-soft: #a79f8f;
+          --line: #3c3a33;
+          --accent: #d98a76;
+          --accent-ink: #1d130e;
+          --accent-soft: #3a2721;
+          --link: #8dbde8;
+          --paper: #1f1f1b;
+          --paper-line: #37342c;
+          --gold: #d9a83f;
+          --shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 6px 18px rgba(0, 0, 0, .3);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 56rem; margin: 0 auto; padding: 0 .9rem 3rem; }
+
+      /* ---------- バナー（1話に1枚。画像があれば banners/<key>.jpg、無ければCSSプレースホルダ） ---------- */
+      .banner {
+        margin: 0 -.9rem;
+        position: relative;
+        height: clamp(6.5rem, 22vw, 10rem);
+        overflow: hidden;
+        background: #2e3d4a;
+      }
+      .banner img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      /* 場所キーごとのプレースホルダ配色（画像が用意されるまでの仮表示） */
+      .banner[data-key="clubroom"]  { background: linear-gradient(160deg, #7d94a6 0%, #c8b18c 55%, #e0c49a 100%); }
+      .banner[data-key="library"]   { background: linear-gradient(160deg, #4a5a6a 0%, #8a7a5c 60%, #c8b18c 100%); }
+      .banner[data-key="classroom"] { background: linear-gradient(160deg, #8fb0c4 0%, #d9e2da 60%, #f0e3c0 100%); }
+      .banner[data-key="rooftop"]   { background: linear-gradient(180deg, #5b84a8 0%, #a8c4d8 55%, #e8d9b0 100%); }
+      .banner[data-key="bookstore"] { background: linear-gradient(160deg, #5d4632 0%, #96754c 60%, #c8a24a 100%); }
+      .banner[data-key="station"]   { background: linear-gradient(180deg, #6a7683 0%, #b8bcc0 55%, #e0d6bd 100%); }
+      .banner[data-key="cinema"]    { background: linear-gradient(160deg, #2c2438 0%, #5c3a54 60%, #8c4a4a 100%); }
+      .banner[data-key="tournament"]{ background: linear-gradient(160deg, #37455c 0%, #7a8aa0 60%, #d8cba8 100%); }
+      .banner[data-key="generic"]   { background: linear-gradient(160deg, #66707a 0%, #a89a80 60%, #d9c9a3 100%); }
+
+      /* ---------- 見出し（今回の話のタイトル。必ず1行） ---------- */
+      .head { padding: 1.1rem .1rem .4rem; }
+      .head h1 {
+        margin: 0;
+        font-family: "Noto Serif JP", serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        letter-spacing: .03em;
+        white-space: nowrap;
+      }
+      .head .ep-date { margin: .15rem 0 0; font-size: .8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+      /* ---------- 操作バー ---------- */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        align-items: center;
+        margin: .8rem 0 .6rem;
+      }
+      .toolbar .group {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: .55rem;
+        overflow: hidden;
+        background: var(--surface);
+      }
+      .toolbar button {
+        appearance: none;
+        border: 0;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        font-size: .9rem;
+        padding: .35rem .8rem;
+        cursor: pointer;
+        min-width: 2.75rem;
+      }
+      .toolbar button + button { border-left: 1px solid var(--line); }
+      .toolbar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+      .toolbar button:active { filter: brightness(.94); }
+      .toolbar .solo {
+        border: 1px solid var(--line);
+        border-radius: .55rem;
+      }
+      .toolbar .lbl { font-size: .8rem; color: var(--ink-soft); margin-right: -.15rem; }
+
+      /* ---------- 縦書き本文（テストページで実機確認済みの実装をそのまま移植） ---------- */
+      .reader-frame {
+        position: relative;
+        background: var(--paper);
+        border: 1px solid var(--paper-line);
+        border-radius: .5rem;
+        box-shadow: var(--shadow);
+      }
+      .prose {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        width: 100%;
+        margin: 0 auto;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-behavior: auto;
+        height: calc(100dvh - clamp(6.5rem, 22vw, 10rem) - 4.2rem);
+        min-height: 24rem;
+        padding: 1.4rem 0;
+        font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif;
+        font-size: var(--prose-size);
+        line-height: 2.05;
+        letter-spacing: .05em;
+        line-break: strict;
+        overflow-wrap: break-word;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+      }
+      .prose p { margin: 0; text-indent: 1em; }
+      .prose p + p { margin-inline-start: 1.1em; }
+      .prose p.no-indent { text-indent: 0; }
+      .prose .scene {
+        text-indent: 0;
+        text-align: center;
+        color: var(--ink-soft);
+        letter-spacing: .5em;
+      }
+      .prose .end-mark {
+        text-indent: 0;
+        text-align: center;
+        margin-block-start: 1lh;
+      }
+      .prose .end-mark span {
+        display: inline-block;
+        inline-size: 50%;
+        inline-size: 50dvh;
+        block-size: .07em;
+        background: var(--ink-soft);
+        border-radius: 999px;
+        vertical-align: middle;
+      }
+      .tcy { text-combine-upright: all; }
+      .prose ruby rt { font-size: .52em; letter-spacing: 0; }
+      .prose a.book-link {
+        color: var(--link);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: .18em;
+        padding: .1em 0;
+        cursor: pointer;
+      }
+      .prose .rating {
+        font-size: .82em;
+        color: var(--gold);
+        letter-spacing: .05em;
+        white-space: nowrap;
+      }
+      .edge-tap {
+        position: absolute;
+        top: 0; bottom: 0;
+        width: 3.4rem;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        cursor: pointer;
+        z-index: 2;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: none;
+      }
+      .edge-tap.next { left: 0; border-radius: .5rem 0 0 .5rem; }
+      .edge-tap.prev { right: 0; border-radius: 0 .5rem .5rem 0; }
+      .edge-tap:active { background: rgba(140, 130, 110, .18); }
+      .edge-tap:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+      .pager button { touch-action: manipulation; }
+      .prose .end-spacer { margin: 0; padding: 0; }
+      .scroll-cue {
+        margin: .45rem .1rem 0;
+        font-size: .8rem;
+        color: var(--ink-soft);
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .progress {
+        height: .35rem;
+        background: var(--line);
+        border-radius: 999px;
+        margin-top: .5rem;
+        overflow: hidden;
+        display: flex;
+        justify-content: flex-end;
+      }
+      .progress > i {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        border-radius: 999px;
+        transition: width .15s ease-out;
+      }
+      .pager { display: flex; gap: .5rem; margin-top: .6rem; }
+      .pager button {
+        flex: 1;
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: .55rem;
+        font: inherit;
+        font-size: .92rem;
+        padding: .45rem .5rem;
+        cursor: pointer;
+      }
+      .pager button:active { filter: brightness(.94); }
+
+      /* ---------- 本カード ---------- */
+      .section-title {
+        margin: 1.8rem 0 .6rem;
+        font-family: "Noto Serif JP", serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: .05em;
+      }
+      .book-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: 1rem 1.1rem 1.1rem;
+        margin-bottom: .8rem;
+        transition: outline-color .3s;
+        outline: 3px solid transparent;
+        outline-offset: 2px;
+      }
+      .book-card.flash { outline-color: var(--accent); }
+      .book-card h3 {
+        margin: 0;
+        font-family: "Noto Serif JP", serif;
+        font-size: 1.2rem;
+      }
+      .book-card .author { margin: .15rem 0 0; color: var(--ink-soft); font-size: .9rem; }
+      .book-card .meta {
+        display: flex; flex-wrap: wrap; gap: .45rem .9rem; align-items: center;
+        margin-top: .55rem; font-size: .9rem;
+      }
+      .book-card .stars { color: var(--gold); letter-spacing: .08em; }
+      .book-card .score { font-weight: 700; }
+      .book-card .src { font-size: .82rem; color: var(--ink-soft); }
+      .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .6rem; }
+      .tags span {
+        font-size: .78rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .12rem .6rem;
+        color: var(--ink-soft);
+        background: var(--bg);
+      }
+      .book-card .intro { margin: .7rem 0 0; font-size: .93rem; }
+      .feedback { display: flex; gap: .5rem; margin-top: .85rem; }
+      .feedback button {
+        flex: 1;
+        appearance: none;
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: .55rem;
+        font: inherit;
+        font-size: .95rem;
+        font-weight: 500;
+        padding: .5rem;
+        cursor: pointer;
+      }
+      .feedback button[aria-pressed="true"] {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .ext-links { display: flex; gap: .5rem; margin-top: .55rem; }
+      .ext-links a {
+        flex: 1;
+        text-align: center;
+        color: var(--link);
+        font-size: .9rem;
+        padding: .45rem;
+        text-decoration: underline;
+        text-underline-offset: .2em;
+      }
+      .fb-note { margin: .5rem 0 0; font-size: .78rem; color: var(--ink-soft); }
+
+      /* ---------- 過去の話 ---------- */
+      .archive {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: .4rem 1.1rem .8rem;
+      }
+      .archive ul { margin: 0; padding: 0; list-style: none; }
+      .archive li { border-bottom: 1px dashed var(--line); }
+      .archive li:last-child { border-bottom: 0; }
+      .archive a {
+        display: flex;
+        align-items: baseline;
+        gap: .8rem;
+        padding: .65rem .1rem;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .archive a:active { background: var(--accent-soft); }
+      .archive .date {
+        flex: none;
+        font-size: .8rem;
+        color: var(--ink-soft);
+        font-variant-numeric: tabular-nums;
+      }
+      .archive .ttl { font-family: "Noto Serif JP", serif; font-size: .98rem; }
+      .archive .ttl::after { content: "›"; margin-left: .4rem; color: var(--ink-soft); }
+      .archive-note { margin: .55rem 0 0; font-size: .78rem; color: var(--ink-soft); }
+
+      /* ---------- ページリンクカード ---------- */
+      .page-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: .8rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: .85rem 1.1rem;
+        color: var(--ink);
+        text-decoration: none;
+        width: 100%;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .page-link .pl-main { font-family: "Noto Serif JP", serif; font-size: 1.05rem; font-weight: 700; }
+      .page-link .pl-sub { display: block; font-size: .8rem; color: var(--ink-soft); margin-top: .1rem; }
+      .page-link .pl-arrow { color: var(--accent); font-size: 1.3rem; flex: none; }
+      .page-link:active { background: var(--accent-soft); }
+
+      /* ---------- サブページ共通 ---------- */
+      .back-row { margin: 1rem 0 0; }
+      .back-link {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--link);
+        border-radius: .55rem;
+        font: inherit;
+        font-size: .92rem;
+        padding: .45rem .9rem;
+        cursor: pointer;
+      }
+      .back-link:active { filter: brightness(.94); }
+      .page-title {
+        margin: 1rem 0 .2rem;
+        font-family: "Noto Serif JP", serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        letter-spacing: .04em;
+      }
+      .page-sub { margin: 0 0 .4rem; color: var(--ink-soft); font-size: .92rem; }
+
+      /* ---------- 登場人物 ---------- */
+      .chars-group {
+        margin: 1.4rem 0 .55rem;
+        font-family: "Noto Serif JP", serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: .06em;
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: .3rem;
+      }
+      .char-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: .85rem 1.05rem .95rem;
+        margin-bottom: .6rem;
+      }
+      .char-card h4 { margin: 0; font-family: "Noto Serif JP", serif; font-size: 1.12rem; font-weight: 700; }
+      .char-card h4 ruby rt { font-size: .5em; letter-spacing: 0; color: var(--ink-soft); }
+      .char-card .role {
+        display: inline-block;
+        margin-top: .3rem;
+        font-size: .78rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: .1rem .6rem;
+        color: var(--accent);
+        background: var(--accent-soft);
+        font-weight: 700;
+      }
+      .char-card p { margin: .5rem 0 0; font-size: .93rem; }
+      .school-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: .85rem 1.05rem .95rem;
+        margin-bottom: .6rem;
+      }
+      .school-card h4 { margin: 0; font-family: "Noto Serif JP", serif; font-size: 1.05rem; font-weight: 700; }
+      .school-card h4 ruby rt { font-size: .5em; letter-spacing: 0; color: var(--ink-soft); }
+      .school-card p { margin: .45rem 0 0; font-size: .92rem; }
+
+      /* ---------- 登場本リストの絞り込み ---------- */
+      .filters { margin: .8rem 0 1rem; }
+      .filters .f-label { font-size: .8rem; color: var(--ink-soft); margin: .6rem 0 .3rem; }
+      .chip-row { display: flex; flex-wrap: wrap; gap: .4rem; }
+      .chip {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 999px;
+        font: inherit;
+        font-size: .82rem;
+        padding: .2rem .7rem;
+        cursor: pointer;
+        min-height: 2rem;
+      }
+      .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+      .filters select {
+        width: 100%;
+        font: inherit;
+        font-size: .95rem;
+        padding: .45rem .6rem;
+        border: 1px solid var(--line);
+        border-radius: .55rem;
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .empty-note { color: var(--ink-soft); font-size: .92rem; margin: 1rem 0; }
+
+      /* ---------- 設定 ---------- */
+      .settings-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: .6rem;
+        box-shadow: var(--shadow);
+        padding: 1rem 1.1rem 1.1rem;
+        margin-top: .8rem;
+      }
+      .settings-card label { display: block; font-size: .88rem; font-weight: 700; margin-bottom: .35rem; }
+      .settings-card input[type="password"], .settings-card input[type="text"] {
+        width: 100%;
+        font: inherit;
+        font-size: .95rem;
+        padding: .5rem .6rem;
+        border: 1px solid var(--line);
+        border-radius: .55rem;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .settings-card .hint { font-size: .8rem; color: var(--ink-soft); margin: .5rem 0 0; }
+      .settings-card .row { display: flex; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
+      .settings-card .row button {
+        appearance: none;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: .55rem;
+        font: inherit;
+        font-size: .92rem;
+        padding: .45rem .9rem;
+        cursor: pointer;
+      }
+      .settings-card .row button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+      .settings-card .status { margin-top: .7rem; font-size: .88rem; }
+
+      .loading { padding: 2.5rem 0; text-align: center; color: var(--ink-soft); font-size: .95rem; }
+      .error-box {
+        margin-top: 1.2rem;
+        border: 1px solid var(--accent);
+        background: var(--accent-soft);
+        border-radius: .6rem;
+        padding: 1rem 1.1rem;
+        font-size: .92rem;
+      }
+
+      footer { margin-top: 2rem; font-size: .78rem; color: var(--ink-soft); }
+
+      /* ---------- トースト ---------- */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: max(1.1rem, env(safe-area-inset-bottom));
+        transform: translate(-50%, 1rem);
+        background: var(--ink);
+        color: var(--bg);
+        font-size: .9rem;
+        padding: .6rem 1rem;
+        border-radius: .55rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .25s, transform .25s;
+        max-width: min(92vw, 30rem);
+        text-align: center;
+        z-index: 10;
+      }
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .progress > i, .toast, .book-card { transition: none; }
+      }
+    
+      /* ---------- 診断パネル（diag2 追加分） ---------- */
+      .diag-h { font-size: 1.3rem; margin: 1rem 0 .4rem; }
+      .diag-guide { font-size: 1.15rem; font-weight: 700; line-height: 1.7; margin: .4rem 0 .8rem; }
+      .diag-panel {
+        background: var(--surface);
+        border: 2px solid var(--ink-soft);
+        border-radius: .5rem;
+        padding: .8rem 1rem;
+        margin: 0 0 1.2rem;
+      }
+      .diag-panel dt { font-weight: 700; font-size: 1.05rem; margin-top: .6em; }
+      .diag-panel dt:first-child { margin-top: 0; }
+      .diag-panel dd {
+        margin: 0 0 0 .5em;
+        font-size: 1.35rem;
+        font-variant-numeric: tabular-nums;
+        word-break: break-all;
+      }
+    </style>
+  </head>
+  <body>
+  <div class="wrap">
+
+    <h1 class="diag-h">ページ送り診断（第2弾）</h1>
+    <p class="diag-guide">左端タップと「次の画面へ」ボタンを押してみて、上の一覧の数字を教えてください</p>
+    <dl class="diag-panel">
+      <dt>検出されたスクロール方式（scrollModel）</dt>
+      <dd id="d-model">—</dd>
+      <dt>現在の scrollLeft</dt>
+      <dd id="d-left">—</dd>
+      <dt>maxScroll（最大スクロール量）</dt>
+      <dd id="d-max">—</dd>
+      <dt>stepPx（clientWidth）</dt>
+      <dd id="d-step">—</dd>
+      <dt>pageCount（総ページ数）</dt>
+      <dd id="d-pages">—</dd>
+      <dt>currentPage（今のページ番号）</dt>
+      <dd id="d-cur">—</dd>
+      <dt>進捗％（updateProgress が最後に計算した値）</dt>
+      <dd id="d-ratio">—</dd>
+      <dt>左端タップ（次へ）の回数</dt>
+      <dd id="d-cnt-en">0</dd>
+      <dt>右端タップ（前へ）の回数</dt>
+      <dd id="d-cnt-ep">0</dd>
+      <dt>「次の画面へ」ボタンの回数</dt>
+      <dd id="d-cnt-bn">0</dd>
+      <dt>「前の画面へ」ボタンの回数</dt>
+      <dd id="d-cnt-bp">0</dd>
+      <dt>最後に押したボタンと、その直後の scrollLeft</dt>
+      <dd id="d-last">（まだ押していません）</dd>
+      <dt>最後に押したボタンの、0.5秒後の scrollLeft</dt>
+      <dd id="d-last-late">—</dd>
+    </dl>
+
+    <!-- ================= 話の表示（本番の構造を再現） ================= -->
+    <div class="banner" id="banner" data-key="generic" role="img" aria-label="この話の舞台のバナー">
+      <img id="banner-img" alt="" hidden />
+    </div>
+
+    <div id="story-loading" class="loading">読み込み中…</div>
+    <div id="story-error" class="error-box" hidden></div>
+
+    <div id="story-main" hidden>
+      <div class="reader-frame">
+        <article class="prose" id="prose" tabindex="0" aria-label="縦書き本文"></article>
+        <button type="button" class="edge-tap next" id="edge-next" aria-label="次の画面へ（本文の左端）"></button>
+        <button type="button" class="edge-tap prev" id="edge-prev" aria-label="前の画面へ（本文の右端）"></button>
+      </div>
+
+      <div class="scroll-cue">
+        <span>ページ送りは左端タップで次へ ・ 右端タップで前へ（スワイプは離すとページの頭にそろいます）</span>
+        <span id="progress-label">0%</span>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+      <div class="pager">
+        <button type="button" id="btn-prev">→ 前の画面へ</button>
+        <button type="button" id="btn-next">次の画面へ ←</button>
+      </div>
+
+      <header class="head">
+        <h1 id="story-title"></h1>
+        <p class="ep-date" id="story-date"></p>
+      </header>
+
+      <div class="toolbar" aria-label="表示設定">
+        <span class="lbl" id="fs-label">文字</span>
+        <div class="group" role="group" aria-labelledby="fs-label">
+          <button type="button" data-size="1rem" aria-pressed="false">小</button>
+          <button type="button" data-size="1.125rem" aria-pressed="true">標準</button>
+          <button type="button" data-size="1.3rem" aria-pressed="false">大</button>
+        </div>
+        <button type="button" class="solo" id="btn-top">最初に戻る</button>
+      </div>
+
+      <h2 class="section-title" id="books-heading">今日出てきた本</h2>
+      <div id="episode-books"></div>
+    </div>
+
+  </div>
+    <script>
+      (function () {
+        'use strict';
+
+function esc(s) {
+          return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+/* ================= 本文マークアップ =================
+           段落は文字列の配列。段落内の記法：
+           ・[[book:<id>]] … その本へのリンク＋Amazon評価★に置換される
+           ・{漢字|かな} … ルビ
+           ・半角数字の並び … 自動で縦中横（tcy）になる
+           ・段落が「＊」だけ … 場面転換の印（.scene）
+           末尾には終わりの縦線（.end-mark）と末尾スペーサが自動で付く */
+        function renderInline(text, booksById) {
+          var stored = [];
+          var h = esc(text);
+          h = h.replace(/\[\[book:([A-Za-z0-9_-]+)\]\]/g, function (m, id) {
+            var b = booksById[id];
+            if (!b) return m;
+            var r = b.amazonRating != null
+              ? '<span class="rating">★<span class="tcy">' + esc(b.amazonRating) + '</span></span>' : '';
+            stored.push('<a class="book-link" href="#" data-book-link="' + esc(id) + '">『' + esc(b.title) + '』</a>' + r);
+            /* プレースホルダの添字は数字だと後の縦中横変換に巻き込まれるため英字で符号化する */
+            var code = String(stored.length - 1).replace(/[0-9]/g, function (d) { return 'abcdefghij'[Number(d)]; });
+            return '\u0001' + code + '\u0002';
+          });
+          h = h.replace(/\{([^|{}]+)\|([^|{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+          h = h.replace(/[0-9]+(?:\.[0-9]+)?/g, '<span class="tcy">$&</span>');
+          h = h.replace(/\u0001([a-j]+)\u0002/g, function (m, code) {
+            var idx = Number(code.replace(/[a-j]/g, function (c) { return String('abcdefghij'.indexOf(c)); }));
+            return stored[idx];
+          });
+          return h;
+        }
+
+/* ================= 本カード ================= */
+        function stars(r) {
+          if (r == null) return '';
+          var f = Math.max(0, Math.min(5, Math.round(Number(r))));
+          var s = '';
+          for (var i = 0; i < 5; i++) s += i < f ? '★' : '☆';
+          return s;
+        }
+        function buildBookCard(b) {
+          var card = document.createElement('section');
+          card.className = 'book-card';
+          card.id = 'book-card-' + b.id;
+          var authorLine = esc(b.author || '');
+          if (b.publisher) authorLine += (authorLine ? '／' : '') + esc(b.publisher);
+          var meta = '';
+          if (b.amazonRating != null) {
+            meta = '<span class="stars" aria-hidden="true">' + stars(b.amazonRating) + '</span>' +
+                   '<span class="score">' + esc(b.amazonRating) + '</span>';
+          }
+          var src = '';
+          if (b.introducedBy) src += '紹介：' + esc(b.introducedBy);
+          if (b.route) src += (src ? '／' : '') + esc(b.route);
+          var tags = (b.tags || []).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('');
+          card.innerHTML =
+            '<h3>' + esc(b.title) + '</h3>' +
+            (authorLine ? '<p class="author">' + authorLine + '</p>' : '') +
+            (meta ? '<div class="meta">' + meta + '</div>' : '') +
+            (src ? '<p class="src">' + src + '</p>' : '') +
+            (tags ? '<div class="tags">' + tags + '</div>' : '') +
+            (b.intro ? '<p class="intro">' + esc(b.intro) + '</p>' : '') +
+            '<div class="feedback" role="group" aria-label="この本への評価">' +
+              '<button type="button" data-fb="like" data-book="' + esc(b.id) + '" aria-pressed="false">好ましい</button>' +
+              '<button type="button" data-fb="dislike" data-book="' + esc(b.id) + '" aria-pressed="false">好ましくない</button>' +
+            '</div>' +
+            '<p class="fb-note" data-fb-note="' + esc(b.id) + '"></p>' +
+            '<div class="ext-links">' +
+              (b.amazonUrl ? '<a href="' + esc(b.amazonUrl) + '" target="_blank" rel="noopener">Amazonで見る</a>' : '') +
+              (b.bookmeterUrl ? '<a href="' + esc(b.bookmeterUrl) + '" target="_blank" rel="noopener">読書メーターで見る</a>' : '') +
+            '</div>';
+          return card;
+        }
+
+/* ================= リーダー（テストページで実機確認済みの実装を移植） ================= */
+        var prose = document.getElementById('prose');
+        var bar = document.getElementById('progress-bar');
+        var label = document.getElementById('progress-label');
+        var spacer = null;
+
+        var scrollModel = 'negative';
+        var scrollModelKnown = false;
+        function maxScroll() {
+          return Math.max(1, prose.scrollWidth - prose.clientWidth);
+        }
+        function resetScrollModel() {
+          scrollModel = 'negative';
+          scrollModelKnown = false;
+        }
+        function detectScrollModel() {
+          if (scrollModelKnown) return;
+          if (prose.scrollWidth - prose.clientWidth <= 0) return;
+          var orig = prose.scrollLeft;
+          if (orig > 0) {
+            /* 自然な開始位置で既に正の値＝開始位置が最大値の逆向き型 */
+            scrollModel = 'positive';
+            scrollModelKnown = true;
+            return;
+          }
+          prose.scrollLeft = 1;
+          /* 1が保持されれば0から正へ増える型（Firefox）、0へ戻れば負方向型（Chrome） */
+          scrollModel = prose.scrollLeft > 0 ? 'positive-inc' : 'negative';
+          scrollModelKnown = true;
+          prose.scrollLeft = orig;
+        }
+        function scrolledDist() {
+          var m = maxScroll();
+          var d;
+          if (scrollModel === 'positive') d = m - prose.scrollLeft;
+          else if (scrollModel === 'positive-inc') d = prose.scrollLeft;
+          else d = -prose.scrollLeft;
+          return Math.min(m, Math.max(0, d));
+        }
+        function distToLeft(dist) {
+          var m = maxScroll();
+          dist = Math.min(m, Math.max(0, dist));
+          if (scrollModel === 'positive') return m - dist;
+          if (scrollModel === 'positive-inc') return dist;
+          return -dist;
+        }
+        function setDist(dist) {
+          prose.scrollLeft = distToLeft(dist);
+          updateProgress();
+        }
+        function updateProgress() {
+          var m = maxScroll();
+          var ratio = Math.min(1, Math.max(0, scrolledDist() / m));
+          bar.style.width = (ratio * 100).toFixed(1) + '%';
+          label.textContent = Math.round(ratio * 100) + '%';
+        }
+        var currentPage = 0;
+        var snapTimer = null;
+        var programmatic = false;
+
+        function pitchPx() { return parseFloat(getComputedStyle(prose).lineHeight); }
+        function stepPx() { return prose.clientWidth; }
+        function pageCount() {
+          var s = stepPx();
+          if (!s) return 1;
+          return Math.max(1, Math.round(maxScroll() / s) + 1);
+        }
+        function fitReader() {
+          if (!spacer) return;
+          spacer.style.width = '0px';
+          prose.style.width = '';
+          var pitch = pitchPx();
+          var sideInset = 38.4;
+          var cols = Math.max(1, Math.floor((prose.clientWidth - sideInset) / pitch));
+          prose.style.width = (cols * pitch) + 'px';
+          var s = stepPx();
+          if (s > 0) {
+            var m = maxScroll();
+            var extra = (s - (m % s)) % s;
+            spacer.style.width = extra + 'px';
+          }
+        }
+        function goToPage(page) {
+          var count = pageCount();
+          currentPage = Math.min(count - 1, Math.max(0, page));
+          programmatic = true;
+          setDist(currentPage * stepPx());
+          setTimeout(function () { programmatic = false; }, 80);
+        }
+        var firstBookId = null;
+        function goToBookFeedback() {
+          var heading = document.getElementById('books-heading');
+          var cardEl = firstBookId ? document.getElementById('book-card-' + firstBookId) : null;
+          var target = cardEl || heading;
+          if (!target) return;
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          if (cardEl) {
+            cardEl.classList.add('flash');
+            setTimeout(function () { cardEl.classList.remove('flash'); }, 1600);
+            var likeBtn = cardEl.querySelector('[data-fb="like"]');
+            if (likeBtn) {
+              setTimeout(function () {
+                try { likeBtn.focus({ preventScroll: true }); } catch (e) { likeBtn.focus(); }
+              }, reduce ? 60 : 480);
+            }
+          }
+        }
+        function pageTurn(forward) {
+          if (forward && currentPage >= pageCount() - 1) {
+            goToBookFeedback();
+            return;
+          }
+          goToPage(currentPage + (forward ? 1 : -1));
+        }
+        function snapToPage() {
+          var s = stepPx();
+          if (!s) return;
+          var d = scrolledDist();
+          var page = Math.round(d / s);
+          if (page !== currentPage || Math.abs(d - page * s) > 0.5) goToPage(page);
+        }
+        prose.addEventListener('scroll', function () {
+          updateProgress();
+          if (programmatic) return;
+          if (snapTimer) clearTimeout(snapTimer);
+          snapTimer = setTimeout(snapToPage, 140);
+        }, { passive: true });
+        if ('onscrollend' in window) {
+          prose.addEventListener('scrollend', function () {
+            if (programmatic) return;
+            if (snapTimer) clearTimeout(snapTimer);
+            snapToPage();
+          });
+        }
+        function refit() {
+          if (!spacer) return;
+          fitReader();
+          detectScrollModel();
+          goToPage(currentPage);
+          updateProgress();
+        }
+        window.addEventListener('resize', refit);
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(refit);
+        }
+        document.getElementById('btn-top').addEventListener('click', function () {
+          goToPage(0);
+          prose.focus({ preventScroll: true });
+        });
+        document.getElementById('btn-next').addEventListener('click', function () { pageTurn(true); });
+        document.getElementById('btn-prev').addEventListener('click', function () { pageTurn(false); });
+        document.getElementById('edge-next').addEventListener('click', function () { pageTurn(true); });
+        document.getElementById('edge-prev').addEventListener('click', function () { pageTurn(false); });
+
+/* 文字サイズ切替 */
+        var sizeBtns = document.querySelectorAll('[data-size]');
+        sizeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.documentElement.style.setProperty('--prose-size', btn.getAttribute('data-size'));
+            sizeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+            setTimeout(refit, 60);
+          });
+        });
+
+        /* タイトルは必ず1行に収める */
+        var titleEl = document.getElementById('story-title');
+        function fitTitle() {
+          if (!titleEl.textContent) return;
+          var base = 24.8;
+          var min = 13;
+          var size = base;
+          titleEl.style.fontSize = size + 'px';
+          while (titleEl.scrollWidth > titleEl.clientWidth && size > min) {
+            size -= 0.5;
+            titleEl.style.fontSize = size + 'px';
+          }
+        }
+        window.addEventListener('resize', fitTitle);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+
+        /* 本文中の本リンク → その本のカードへ */
+        prose.addEventListener('click', function (e) {
+          var a = e.target.closest ? e.target.closest('[data-book-link]') : null;
+          if (!a) return;
+          e.preventDefault();
+          var cardEl = document.getElementById('book-card-' + a.getAttribute('data-book-link'));
+          if (!cardEl) return;
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          cardEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          cardEl.classList.add('flash');
+          setTimeout(function () { cardEl.classList.remove('flash'); }, 1600);
+        });
+
+        var currentDate = null;
+
+function renderEpisode(ep) {
+          currentDate = ep.date;
+          document.title = ep.title + ' | ビブリオバトル部';
+          titleEl.textContent = ep.title;
+          document.getElementById('story-date').textContent = ep.date;
+
+          var banner = document.getElementById('banner');
+          var key = ep.banner || 'generic';
+          banner.setAttribute('data-key', key);
+          var img = document.getElementById('banner-img');
+          img.hidden = true;
+          img.onload = function () { img.hidden = false; };
+          img.onerror = function () { img.hidden = true; };
+          img.src = 'banners/' + key + '.svg';
+
+          var booksById = {};
+          (ep.books || []).forEach(function (b) { booksById[b.id] = b; });
+          firstBookId = ep.books && ep.books.length ? ep.books[0].id : null;
+
+          prose.innerHTML = '';
+          (ep.body || []).forEach(function (para) {
+            var p = document.createElement('p');
+            if (String(para).trim() === '＊') {
+              p.className = 'scene';
+              p.textContent = '＊';
+            } else {
+              p.innerHTML = renderInline(para, booksById);
+            }
+            prose.appendChild(p);
+          });
+          var endp = document.createElement('p');
+          endp.className = 'end-mark';
+          endp.setAttribute('role', 'separator');
+          endp.setAttribute('aria-label', '話の終わり');
+          endp.innerHTML = '<span aria-hidden="true"></span>';
+          prose.appendChild(endp);
+          spacer = document.createElement('div');
+          spacer.className = 'end-spacer';
+          spacer.setAttribute('aria-hidden', 'true');
+          prose.appendChild(spacer);
+
+          var wrap = document.getElementById('episode-books');
+          wrap.innerHTML = '';
+          (ep.books || []).forEach(function (b) { wrap.appendChild(buildBookCard(b)); });
+
+          document.getElementById('story-loading').hidden = true;
+          document.getElementById('story-error').hidden = true;
+          document.getElementById('story-main').hidden = false;
+
+          /* 診断ページでは評価UI・過去の話一覧の更新は省略 */
+          currentPage = 0;
+          resetScrollModel();
+          fitTitle();
+          setTimeout(function () {
+            fitReader();
+            detectScrollModel();
+            currentPage = 0;
+            setDist(0);
+            updateProgress();
+          }, 30);
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(function () { refit(); fitTitle(); });
+          }
+        }
+
+
+        /* ================= 診断パネル（diag2 追加分） ================= */
+        var EPISODE = {"date": "2026-12-04", "title": "五万年目の死体と、新しい仲間", "banner": "clubroom", "body": ["汐見丘高校の図書館棟、その一番奥。旧視聴覚室のドアを開けると、紙と埃と、かすかなお茶の匂いがした。ビブリオバトル部の部室は、今日も少しだけ埃っぽい。", "壁一面の本棚は、寄贈と私物で継ぎはぎだらけだ。背表紙の色も大きさもばらばらで、学校の蔵書らしい整い方とは正反対。それでもこの棚には、図書館の棚にはない「誰かが本気で面白かった本」だけが残ってきた。", "「新入部員、2名。……やっと、ですね」部長の{朝比奈|あさひな}{澪|みお}が、名簿にチェックを入れながら言った。3年生。大きな赤いリボンと、まっすぐな物言いが目印の人だ。", "1年生の{星野|ほしの}りんねは、入室して3秒で本棚の前にいた。「すごい……。学校の棚とは思えない偏り方です。SFと科学の棚、濃くないですか」", "「濃いよ。うちはそういう部だから」副部長の{南雲|なぐも}{晴太|はるた}が得意げに胸を張る。「俺はミステリ担当だけどな。……月の裏側の死体、とか言われたら、そっちも気になるけど」", "「晴太先輩、今の、わざと言いました？」りんねが振り返った。目が輝いている。「わたし、今日それを持ってきたんです」", "りんねが鞄から取り出したのは、1冊の文庫本だった。[[book:inherit-the-stars]]。ジェイムズ・P・ホーガンの、ハードSFの古典である。", "「月面で、宇宙服を着た死体が見つかるんです。調査の結果、その死体は5万年前に死んでいた。……5万年前、人類はまだ宇宙服どころか、文字すら持っていない時代です」", "「じゃあ、その死体はいったい誰なんだよ」", "「それを、科学者たちが本気で議論して、解き明かしていく話です。犯人捜しじゃなくて、証拠の読み合い。ミステリの推理を、そのまま科学でやる感じで」", "晴太が身を乗り出した。「……それ、ほぼミステリじゃん」", "「ですよね！　しかも、証拠が全部フェアに並ぶんです。言語学の先生まで出てきて、死体が残した手帳の文字を解読したりして。読みながら自分も会議に参加してる気分になれます」", "「言語学まで出るのか。守備範囲ひろいな」「守備範囲が広いのが科学です、先輩」りんねの早口に、部屋の空気が少しだけ温かくなる。澪は微笑んで、それからもう1人の新入部員に目を向けた。", "{月島|つきしま}{駿|しゅん}は、窓際で少し所在なげに座っていた。ファンタジーが好きなこと、元は陸上部だったことは、入部届に書いてあった。", "「月島くんは、普段どんな本を？」「……姉の部屋に、本棚があるんです。小さい頃から、それを勝手に読んでて。ファンタジーが多かったので、そのまま好きになりました」", "「走るのは速いのに、喋るのはゆっくりなんだな」晴太が言うと、駿は少しだけ笑った。「……発表とかは、苦手です」「大丈夫、慣れるよ。たぶん」その「たぶん」に、つむぎが吹き出した。", "「家族の本棚から入るの、いいよね」と{花咲|はなさき}つむぎが言った。2年生。花の髪留めと、人の恋愛話への嗅覚の鋭さで知られる。「うちは花屋だから、家にはあんまり本がないけど」", "「この部はね、普段はこういう雑談がいちばん大事なの」澪が言った。「本番のビブリオバトルは月1回だけ。でも、そこで話す本は、こういう日の雑談の中から生まれるから」", "「月末の月例も、もうすぐだぞ」晴太が新入部員2人を見た。「新入りも出すからな、覚悟しとけよ」「えっ……」「楽しみです！」対照的な2つの返事に、つむぎが小さく笑った。", "そこへ、ドアが控えめにノックされた。顧問の{佐倉|さくら}{美咲|みさき}先生が、プリントの束を抱えて顔を出す。「新入部員、歓迎します。……騒がしくなるのは歓迎だけど、月例の申請書類、澪さん、金曜までね」「はい、忘れてません」澪の返事は完璧だったが、晴太だけが「忘れてた顔だ」と口の中で呟いた。", "＊", "「じゃあ今日は、歓迎会代わりに雑談でいきましょう」澪が、自分の鞄からも1冊取り出した。「わたしからはこれ。[[book:ginga-no-katasumi]]。実家の本屋の棚で見つけて、タイトルに惹かれて買ってきたの」", "「科学のエッセイ集ですよね」りんねが即座に反応する。「物理の先生が、夜空を見上げながら宇宙の話をしてくれるみたいな本。読みやすいのに、読み終わると星の見え方が変わるやつです」", "「さっきのホーガンが『遠い宇宙の謎』なら、こっちは『頭の上の宇宙』だね」澪が言う。「同じ宇宙でも、入り口が全然違う。どっちから入ってもいいのが、この部の面白いところだと思う」", "「2冊とも、今日の貸出ノートに書いておきます」澪は言った。「借りる人は名前を書いて。感想は読み終わってからでいい。面白かったかどうかより、どこで『おっ』と思ったかを聞かせて」", "駿は、貸出ノートの新しいページを眺めていた。姉の本棚の外の本を、自分で選んで借りるのは、たぶん初めてのことだった。", "「……じゃあ、ぼくはホーガンの方から読みます」「早い者勝ちだぞ、月島」晴太が笑う。「俺も読むからな。感想戦、しようぜ」", "澪は貸出ノートを開きながら、ふと思い出したように言った。「この棚の本はね、卒業した先輩たちが置いていったものも多いの。面白かった本を、次の誰かに渡すためだけに。だから、借りた本は大事にして。……感想を残してくれたら、もっと嬉しい」", "駿はペンを取り、少し迷ってから、貸出欄に自分の名前を書いた。隣の欄には、りんねの名前と『銀河の片隅で科学夜話』の題が、元気な字で並んだ。「わたしはこっちから読みます。読み終わったら交換しましょう、月島くん」「……うん。交換、しよう」", "窓の外では、丘の下の海が夕日を砕いていた。新しい仲間を迎えた棚の物語が、静かに始まろうとしていた。"], "books": [{"id": "inherit-the-stars", "title": "星を継ぐもの（新版）", "author": "ジェイムズ・P・ホーガン", "publisher": "東京創元社", "tags": ["SF", "ハードSF", "謎解き", "宇宙", "海外文学", "古典SF"], "amazonRating": 4.4, "amazonUrl": "https://www.amazon.co.jp/dp/4488663311", "bookmeterUrl": "https://bookmeter.com/books/21349138", "introducedBy": "星野 りんね", "route": "部員の紹介・貸し借り", "intro": "月面で発見された、5万年前に死んだはずの宇宙飛行士の死体。科学者たちの議論と推理で謎に迫る、ハードSFの古典的名作。"}, {"id": "ginga-no-katasumi", "title": "銀河の片隅で科学夜話", "author": "全卓樹", "publisher": "朝日出版社", "tags": ["ノンフィクション", "科学", "エッセイ", "宇宙"], "amazonRating": null, "amazonUrl": "https://www.amazon.co.jp/dp/4255011672", "bookmeterUrl": "https://bookmeter.com/search?keyword=%E9%8A%80%E6%B2%B3%E3%81%AE%E7%89%87%E9%9A%85%E3%81%A7%E7%A7%91%E5%AD%A6%E5%A4%9C%E8%A9%B1", "introducedBy": "朝比奈 澪", "route": "書店で一目惚れ", "intro": "物理学者が夜空を見上げながら語る、宇宙と科学のエッセイ集。読み終わると星の見え方が変わる、やさしい科学の本。"}]};
+
+        var dModel = document.getElementById('d-model');
+        var dLeft  = document.getElementById('d-left');
+        var dMax   = document.getElementById('d-max');
+        var dStep  = document.getElementById('d-step');
+        var dPages = document.getElementById('d-pages');
+        var dCur   = document.getElementById('d-cur');
+        var dRatio = document.getElementById('d-ratio');
+        var dLast  = document.getElementById('d-last');
+        var dLate  = document.getElementById('d-last-late');
+
+        function fmt(n) { return String(Math.round(Number(n) * 100) / 100); }
+        function diagRefresh() {
+          try {
+            dModel.textContent = scrollModel + (scrollModelKnown ? '（確定）' : '（未確定）');
+            dLeft.textContent  = fmt(prose.scrollLeft);
+            dMax.textContent   = fmt(maxScroll());
+            dStep.textContent  = fmt(stepPx());
+            dPages.textContent = String(pageCount());
+            dCur.textContent   = String(currentPage);
+            dRatio.textContent = label.textContent;
+          } catch (e) { /* 描画前は無視 */ }
+        }
+        prose.addEventListener('scroll', diagRefresh, { passive: true });
+
+        var tapDefs = [
+          ['edge-next', 'd-cnt-en', '左端タップ（次へ）'],
+          ['edge-prev', 'd-cnt-ep', '右端タップ（前へ）'],
+          ['btn-next',  'd-cnt-bn', '「次の画面へ」ボタン'],
+          ['btn-prev',  'd-cnt-bp', '「前の画面へ」ボタン']
+        ];
+        tapDefs.forEach(function (def) {
+          var count = 0;
+          var countEl = document.getElementById(def[1]);
+          document.getElementById(def[0]).addEventListener('click', function () {
+            count++;
+            countEl.textContent = String(count);
+            dLast.textContent = def[2] + '：直後の scrollLeft = ' + fmt(prose.scrollLeft);
+            dLate.textContent = '測定中…';
+            var name = def[2];
+            setTimeout(function () {
+              dLate.textContent = name + '：0.5秒後の scrollLeft = ' + fmt(prose.scrollLeft);
+              diagRefresh();
+            }, 500);
+            diagRefresh();
+          });
+        });
+
+        /* 本番と同じ流れ：隠れたコンテナへ流し込んでから表示し、
+           30ms 後に fitReader → detectScrollModel → setDist(0)（renderEpisode 内） */
+        renderEpisode(EPISODE);
+        diagRefresh();
+        setInterval(diagRefresh, 300);
+      })();
+    </script>
+  </body>
+</html>
