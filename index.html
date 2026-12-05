@@ -605,12 +605,14 @@
         <h2 class="section-title" id="books-heading">今日出てきた本</h2>
         <div id="episode-books"></div>
 
-        <h2 class="section-title">過去の話</h2>
-        <nav class="archive" aria-label="過去の話一覧">
-          <ul id="archive-list"></ul>
-          <p class="archive-note" id="archive-note"></p>
-        </nav>
-
+        <button type="button" class="page-link" id="link-archive">
+          <span><span class="pl-main">過去の話</span><span class="pl-sub">これまでの話の一覧から選んで読む</span></span>
+          <span class="pl-arrow" aria-hidden="true">›</span>
+        </button>
+        <button type="button" class="page-link" id="link-latest" hidden>
+          <span><span class="pl-main">最新の話へ</span><span class="pl-sub">いちばん新しい話に戻る</span></span>
+          <span class="pl-arrow" aria-hidden="true">›</span>
+        </button>
         <button type="button" class="page-link" id="link-books">
           <span><span class="pl-main">登場本リスト</span><span class="pl-sub">これまでに登場した本の一覧（タグ・紹介した人で絞り込み）</span></span>
           <span class="pl-arrow" aria-hidden="true">›</span>
@@ -629,6 +631,18 @@
         </footer>
       </div>
     </div><!-- /view-story -->
+
+    <!-- ================= 過去の話 ================= -->
+    <section id="view-archive" hidden aria-label="過去の話一覧">
+      <p class="back-row"><button type="button" class="back-link" data-back>← 話に戻る</button></p>
+      <h2 class="page-title">過去の話</h2>
+      <p class="page-sub">読みたい話を選んでください。各話へのリンクはそのまま共有もできます。</p>
+      <nav class="archive" aria-label="過去の話一覧">
+        <ul id="archive-list"></ul>
+        <p class="archive-note" id="archive-note"></p>
+      </nav>
+      <p class="back-row"><button type="button" class="back-link" data-back>← 話に戻る</button></p>
+    </section>
 
     <!-- ================= 登場本リスト ================= -->
     <section id="view-books" hidden aria-label="登場本リスト">
@@ -802,6 +816,7 @@
         /* ================= 画面切り替え ================= */
         var views = {
           story: document.getElementById('view-story'),
+          archive: document.getElementById('view-archive'),
           books: document.getElementById('view-books'),
           chars: document.getElementById('view-chars'),
           settings: document.getElementById('view-settings')
@@ -811,6 +826,13 @@
           window.scrollTo({ top: 0 });
           if (name === 'story') setTimeout(refit, 30);
         }
+        document.getElementById('link-archive').addEventListener('click', function () { showView('archive'); });
+        document.getElementById('link-latest').addEventListener('click', function () {
+          var latest = episodeIndex[0];
+          if (!latest) return;
+          if (location.hash === '#episode=' + latest.date) openEpisode(latest.date);
+          else location.hash = 'episode=' + latest.date;
+        });
         document.getElementById('link-books').addEventListener('click', function () { showView('books'); });
         document.getElementById('link-chars').addEventListener('click', function () { showView('chars'); });
         document.getElementById('link-settings').addEventListener('click', function () { updateSettingsStatus(); showView('settings'); });
@@ -1274,18 +1296,47 @@
           past.forEach(function (e) {
             var li = document.createElement('li');
             var a = document.createElement('a');
-            a.href = '#';
+            a.href = '#episode=' + e.date;
             a.innerHTML = '<span class="date">' + esc(e.date) + '</span><span class="ttl">' + esc(e.title) + '</span>';
-            a.addEventListener('click', function (ev) {
-              ev.preventDefault();
-              loadEpisode(e.date);
-              window.scrollTo({ top: 0 });
+            a.addEventListener('click', function () {
+              /* 既に同じハッシュのURLにいる場合は hashchange が発火しないので直接開く。
+                 それ以外はデフォルト動作でハッシュが変わり、hashchange 側で開く */
+              if (location.hash === '#episode=' + e.date) openEpisode(e.date);
             });
             li.appendChild(a);
             ul.appendChild(li);
           });
           note.textContent = past.length ? '' : 'まだ過去の話はありません。';
+          /* 「最新の話へ」リンクは、最新の話を表示中でないときだけ出す */
+          var latest = episodeIndex[0];
+          var ll = document.getElementById('link-latest');
+          if (latest && ll) ll.hidden = !currentDate || currentDate === latest.date;
         }
+
+        /* URLのハッシュ（#episode=YYYY-MM-DD）から話の日付を取り出す。該当する話が無ければ null */
+        function episodeDateFromHash() {
+          var m = /^#episode=(\d{4}-\d{2}-\d{2})$/.exec(location.hash || '');
+          if (!m) return null;
+          for (var i = 0; i < episodeIndex.length; i++) {
+            if (episodeIndex[i].date === m[1]) return m[1];
+          }
+          return null;
+        }
+
+        function openEpisode(date) {
+          showView('story');
+          if (date === currentDate) {
+            window.scrollTo({ top: 0 });
+            return;
+          }
+          loadEpisode(date);
+          window.scrollTo({ top: 0 });
+        }
+
+        window.addEventListener('hashchange', function () {
+          var d = episodeDateFromHash();
+          if (d) openEpisode(d);
+        });
 
         function renderEpisode(ep) {
           currentDate = ep.date;
@@ -1434,7 +1485,7 @@
           renderBooksList();
           updateSettingsStatus();
           if (!episodeIndex.length) throw new Error('話がまだありません');
-          return loadEpisode(episodeIndex[0].date);
+          return loadEpisode(episodeDateFromHash() || episodeIndex[0].date);
         }).catch(function (err) {
           document.getElementById('story-loading').hidden = true;
           var box = document.getElementById('story-error');
