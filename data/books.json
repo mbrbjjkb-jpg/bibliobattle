@@ -87,6 +87,49 @@
    "episodes": [
     "2026-12-05"
    ]
+  },
+  {
+   "id": "android-wa-denki-hitsuji",
+   "title": "アンドロイドは電気羊の夢を見るか?",
+   "author": "フィリップ・K・ディック",
+   "publisher": "早川書房",
+   "tags": [
+    "SF",
+    "ディストピア",
+    "ロボット",
+    "古典SF",
+    "海外文学"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4150102295",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%82%A2%E3%83%B3%E3%83%89%E3%83%AD%E3%82%A4%E3%83%89%E3%81%AF%E9%9B%BB%E6%B0%97%E7%BE%8A%E3%81%AE%E5%A4%A2%E3%82%92%E8%A6%8B%E3%82%8B%E3%81%8B%3F",
+   "introducedBy": "朝比奈 澪",
+   "route": "映画→原作",
+   "intro": "逃げ出したアンドロイドを追う男の話。人間と機械の境界が曖昧になっていく、古典SFの名作。映画『ブレードランナー』の原作。",
+   "episodes": [
+    "2026-12-06"
+   ]
+  },
+  {
+   "id": "kemono-no-sosha",
+   "title": "獣の奏者",
+   "author": "上橋菜穂子",
+   "publisher": "講談社",
+   "tags": [
+    "ファンタジー",
+    "児童文学",
+    "冒険",
+    "アニメ化"
+   ],
+   "amazonRating": 4.5,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4062850567",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E7%8D%A3%E3%81%AE%E5%A5%8F%E8%80%85",
+   "introducedBy": "月島 駿",
+   "route": "家族から",
+   "intro": "獣と心を通わせる少女エリンの物語。生き物の生態と人の社会を細やかに描く、壮大なファンタジー。",
+   "episodes": [
+    "2026-12-06"
+   ]
   }
  ]
 }
