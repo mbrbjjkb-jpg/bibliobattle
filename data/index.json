@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-07",
+  "title": "本を燃やす国と、ことばの生まれる場所",
+  "banner": "library",
+  "books": [
+   "gengo-no-honshitsu",
+   "kashi-451-do"
+  ]
+ },
+ {
   "date": "2026-12-06",
   "title": "映画のあとで、電気羊と獣の話",
   "banner": "cinema",
