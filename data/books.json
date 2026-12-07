@@ -173,6 +173,49 @@
    "episodes": [
     "2026-12-07"
    ]
+  },
+  {
+   "id": "suugaku-girl",
+   "title": "数学ガール",
+   "author": "結城浩",
+   "publisher": "ソフトバンククリエイティブ",
+   "tags": [
+    "ノンフィクション",
+    "数学",
+    "青春",
+    "物語"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4797341378",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E6%95%B0%E5%AD%A6%E3%82%AC%E3%83%BC%E3%83%AB",
+   "introducedBy": "星野 りんね",
+   "route": "部外の友人から",
+   "intro": "数学が大好きな高校生たちが、黒板の前で問題を解いていく物語形式の数学入門。数列や素数の美しさに、会話のリズムで触れられる。",
+   "episodes": [
+    "2026-12-08"
+   ]
+  },
+  {
+   "id": "natsu-eno-tobira",
+   "title": "夏への扉（新版）",
+   "author": "ロバート・A・ハインライン",
+   "publisher": "早川書房",
+   "tags": [
+    "SF",
+    "時間旅行",
+    "猫",
+    "古典SF",
+    "海外文学"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4150123098",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E5%A4%8F%E3%81%B8%E3%81%AE%E6%89%89%EF%BC%88%E6%96%B0%E7%89%88%EF%BC%89",
+   "introducedBy": "桐生 蒼真",
+   "route": "部員の紹介・貸し借り",
+   "intro": "裏切られた発明家が、猫のピートとともに冷凍睡眠で未来へ。冬の扉の向こうに夏を探す、時間旅行SFの古典的名作。",
+   "episodes": [
+    "2026-12-08"
+   ]
   }
  ]
 }
