@@ -216,6 +216,49 @@
    "episodes": [
     "2026-12-08"
    ]
+  },
+  {
+   "id": "orbital",
+   "title": "オービタル",
+   "author": "サマンサ・ハーヴィー",
+   "publisher": "早川書房",
+   "tags": [
+    "SF",
+    "宇宙",
+    "文学",
+    "ブッカー賞",
+    "海外文学",
+    "新刊"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/415210533X",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%82%AA%E3%83%BC%E3%83%93%E3%82%BF%E3%83%AB",
+   "introducedBy": "朝比奈 澪",
+   "route": "書店で一目惚れ",
+   "intro": "国際宇宙ステーションで暮らす6人の宇宙飛行士の、たった1日。90分ごとに巡る軌道の上で、地球と人を見つめ直す、ブッカー賞受賞の静かなSF。",
+   "episodes": [
+    "2026-12-09"
+   ]
+  },
+  {
+   "id": "niju-oku-konen-no-kodoku",
+   "title": "二十億光年の孤独",
+   "author": "谷川俊太郎",
+   "publisher": "集英社",
+   "tags": [
+    "詩歌",
+    "詩集",
+    "日本詩"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4087462684",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E4%BA%8C%E5%8D%81%E5%84%84%E5%85%89%E5%B9%B4%E3%81%AE%E5%AD%A4%E7%8B%AC",
+   "introducedBy": "雨宮 ゆらら",
+   "route": "顧問・先生の紹介",
+   "intro": "谷川俊太郎の若き日の詩集。宇宙の広大さと、人の孤独とを重ねながら、日常の言葉で世界の不思議に触れる。",
+   "episodes": [
+    "2026-12-09"
+   ]
   }
  ]
 }
