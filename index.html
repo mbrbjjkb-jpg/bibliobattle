@@ -846,7 +846,47 @@
            ・{漢字|かな} … ルビ
            ・半角数字の並び … 自動で縦中横（tcy）になる
            ・段落が「＊」だけ … 場面転換の印（.scene）
+           ・「…」のセリフ … 前後の地の文と切り分け、独立した段落として表示する
            末尾には終わりの縦線（.end-mark）と末尾スペーサが自動で付く */
+        function splitDialogueParagraph(text) {
+          var s = String(text == null ? '' : text);
+          var parts = [];
+          var start = 0;
+          var i = 0;
+
+          function pushPart(fragment, dialogue) {
+            if (fragment.trim() !== '') {
+              parts.push({ text: fragment, dialogue: dialogue });
+            }
+          }
+
+          while (i < s.length) {
+            var open = s.indexOf('「', i);
+            if (open === -1) break;
+
+            var depth = 0;
+            var close = -1;
+            for (var j = open; j < s.length; j++) {
+              if (s[j] === '「') depth++;
+              else if (s[j] === '」') {
+                depth--;
+                if (depth === 0) {
+                  close = j;
+                  break;
+                }
+              }
+            }
+            if (close === -1) break;
+
+            pushPart(s.slice(start, open), false);
+            pushPart(s.slice(open, close + 1), true);
+            start = close + 1;
+            i = start;
+          }
+          pushPart(s.slice(start), false);
+          return parts;
+        }
+
         function renderInline(text, booksById) {
           var stored = [];
           var h = esc(text);
@@ -1359,14 +1399,19 @@
 
           prose.innerHTML = '';
           (ep.body || []).forEach(function (para) {
-            var p = document.createElement('p');
             if (String(para).trim() === '＊') {
-              p.className = 'scene';
-              p.textContent = '＊';
-            } else {
-              p.innerHTML = renderInline(para, booksById);
+              var scene = document.createElement('p');
+              scene.className = 'scene';
+              scene.textContent = '＊';
+              prose.appendChild(scene);
+              return;
             }
-            prose.appendChild(p);
+            splitDialogueParagraph(para).forEach(function (part) {
+              var p = document.createElement('p');
+              if (part.dialogue) p.className = 'no-indent';
+              p.innerHTML = renderInline(part.text, booksById);
+              prose.appendChild(p);
+            });
           });
           var endp = document.createElement('p');
           endp.className = 'end-mark';
