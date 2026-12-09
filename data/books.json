@@ -259,6 +259,48 @@
    "episodes": [
     "2026-12-09"
    ]
+  },
+  {
+   "id": "all-you-need-is-kill",
+   "title": "All You Need Is Kill",
+   "author": "桜坂洋",
+   "publisher": "集英社",
+   "tags": [
+    "SF",
+    "タイムループ",
+    "バトル",
+    "映画化"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4087033198",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=All%20You%20Need%20Is%20Kill",
+   "introducedBy": "月島 駿",
+   "route": "映画→原作",
+   "intro": "異星人との戦争で死ぬたびに、出撃前日に戻ってしまう新兵キリヤ。何度も繰り返す戦場の中で、生き残る道を探すタイムループSF。",
+   "episodes": [
+    "2026-12-10"
+   ]
+  },
+  {
+   "id": "seibutsu-wa-naze-shinu-no-ka",
+   "title": "生物はなぜ死ぬのか",
+   "author": "小林武彦",
+   "publisher": "講談社",
+   "tags": [
+    "ノンフィクション",
+    "科学",
+    "生物学",
+    "新書"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4065232171",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E7%94%9F%E7%89%A9%E3%81%AF%E3%81%AA%E3%81%9C%E6%AD%BB%E3%81%AC%E3%81%AE%E3%81%8B",
+   "introducedBy": "星野 りんね",
+   "route": "書店で一目惚れ",
+   "intro": "生き物はなぜ老いて死ぬのか。進化の仕組みから、死が生命にとって持つ意味を考える、生物学者の新書。",
+   "episodes": [
+    "2026-12-10"
+   ]
   }
  ]
 }
