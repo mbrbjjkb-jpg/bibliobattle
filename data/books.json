@@ -301,6 +301,47 @@
    "episodes": [
     "2026-12-10"
    ]
+  },
+  {
+   "id": "shippai-no-honshitsu",
+   "title": "失敗の本質",
+   "author": "戸部良一ほか",
+   "publisher": "中央公論新社",
+   "tags": [
+    "ノンフィクション",
+    "歴史",
+    "組織論",
+    "戦史"
+   ],
+   "amazonRating": 4.2,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4122075939",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E5%A4%B1%E6%95%97%E3%81%AE%E6%9C%AC%E8%B3%AA",
+   "introducedBy": "桐生 蒼真",
+   "route": "OBの紹介",
+   "intro": "太平洋戦争の六つの作戦を、組織論の視点から分析した研究書。なぜ同じ失敗が繰り返されたのかを、個人の能力ではなく組織のあり方から考える。",
+   "episodes": [
+    "2026-12-11"
+   ]
+  },
+  {
+   "id": "sarada-kinenbi",
+   "title": "サラダ記念日",
+   "author": "俵万智",
+   "publisher": "河出書房新社",
+   "tags": [
+    "詩歌",
+    "短歌",
+    "恋愛"
+   ],
+   "amazonRating": 4.3,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4309402494",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%82%B5%E3%83%A9%E3%83%80%E8%A8%98%E5%BF%B5%E6%97%A5",
+   "introducedBy": "花咲 つむぎ",
+   "route": "部員の紹介・貸し借り",
+   "intro": "俵万智の歌集。何気ない日常や恋の気持ちを、やさしく親しみやすい言葉でうたった短歌が集められている。",
+   "episodes": [
+    "2026-12-11"
+   ]
   }
  ]
 }
