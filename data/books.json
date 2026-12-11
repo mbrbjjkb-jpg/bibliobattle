@@ -342,6 +342,47 @@
    "episodes": [
     "2026-12-11"
    ]
+  },
+  {
+   "id": "beatless",
+   "title": "BEATLESS",
+   "author": "長谷敏司",
+   "publisher": "角川書店",
+   "tags": [
+    "SF",
+    "AI",
+    "ロボット",
+    "日本SF"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4041102901",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=BEATLESS",
+   "introducedBy": "星野 りんね",
+   "route": "部員の紹介・貸し借り",
+   "intro": "人型ロボットhIEと共に暮らす近未来で、少年アラトは特別なhIEレイシアと出会う。心があるかどうか分からない存在と向き合う、人間らしさを問う日本SF。",
+   "episodes": [
+    "2026-12-12"
+   ]
+  },
+  {
+   "id": "seiyoku",
+   "title": "正欲",
+   "author": "朝井リョウ",
+   "publisher": "新潮社",
+   "tags": [
+    "日本小説",
+    "多様性",
+    "社会"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4103330635",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E6%AD%A3%E6%AC%B2",
+   "introducedBy": "佐倉 美咲",
+   "route": "部員の紹介・貸し借り",
+   "intro": "『普通』の側にいる人々と、その物差しに当てはまらない生き方をする人々。理解できない他者を前にしたとき、多様性という言葉がどこまで届くのかを問う長編小説。",
+   "episodes": [
+    "2026-12-12"
+   ]
   }
  ]
 }
