@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-13",
+  "title": "銀河への列車と、火星へのロケット",
+  "banner": "bookstore",
+  "books": [
+   "ginga-tetsudo-no-yoru",
+   "elon-musk"
+  ]
+ },
+ {
   "date": "2026-12-12",
   "title": "人間らしさと、普通の側",
   "banner": "library",
