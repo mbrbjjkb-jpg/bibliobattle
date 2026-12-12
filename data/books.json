@@ -383,6 +383,48 @@
    "episodes": [
     "2026-12-12"
    ]
+  },
+  {
+   "id": "ginga-tetsudo-no-yoru",
+   "title": "新編 銀河鉄道の夜",
+   "author": "宮沢賢治",
+   "publisher": "新潮社",
+   "tags": [
+    "古典",
+    "童話",
+    "ファンタジー",
+    "日本古典"
+   ],
+   "amazonRating": 4.2,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4101092052",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E6%96%B0%E7%B7%A8%20%E9%8A%80%E6%B2%B3%E9%89%84%E9%81%93%E3%81%AE%E5%A4%9C",
+   "introducedBy": "岩淵 厳三",
+   "route": "元顧問の紹介",
+   "intro": "銀河を走る列車に乗り込んだ少年ジョバンニと、親友カムパネルラの旅。星空の美しさの中で、本当の幸せとは何かを問いかける宮沢賢治の代表作。",
+   "episodes": [
+    "2026-12-13"
+   ]
+  },
+  {
+   "id": "elon-musk",
+   "title": "イーロン・マスク",
+   "author": "ウォルター・アイザックソン",
+   "publisher": "文藝春秋",
+   "tags": [
+    "ノンフィクション",
+    "伝記",
+    "ビジネス",
+    "宇宙"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4163917306",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%82%A4%E3%83%BC%E3%83%AD%E3%83%B3%E3%83%BB%E3%83%9E%E3%82%B9%E3%82%AF",
+   "introducedBy": "藤堂 蓮",
+   "route": "OBの紹介",
+   "intro": "電気自動車と宇宙開発で世界を揺らした起業家イーロン・マスクの生涯を、身近で取材した著者が描く伝記。夢の大きさと、その代償の両方に迫る。",
+   "episodes": [
+    "2026-12-13"
+   ]
   }
  ]
 }
