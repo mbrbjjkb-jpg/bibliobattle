@@ -425,6 +425,48 @@
    "episodes": [
     "2026-12-13"
    ]
+  },
+  {
+   "id": "neuromancer",
+   "title": "ニューロマンサー",
+   "author": "ウィリアム・ギブスン",
+   "publisher": "早川書房",
+   "tags": [
+    "SF",
+    "サイバーパンク",
+    "古典SF",
+    "海外文学"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4150124892",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%AD%E3%83%9E%E3%83%B3%E3%82%B5%E3%83%BC",
+   "introducedBy": "朝比奈 澪",
+   "route": "部員の紹介・貸し借り",
+   "intro": "電脳空間へ意識を送り込む凄腕ハッカー、ケイス。神経を焼かれ接続を断たれた男が、再び光の格子の世界へ挑む。サイバーパンクを世に広めた古典SF。",
+   "episodes": [
+    "2026-12-14"
+   ]
+  },
+  {
+   "id": "kimi-no-suizo-wo-tabetai",
+   "title": "君の膵臓をたべたい",
+   "author": "住野よる",
+   "publisher": "双葉社",
+   "tags": [
+    "恋愛小説",
+    "青春",
+    "映画化",
+    "日本小説"
+   ],
+   "amazonRating": 4.4,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4575239054",
+   "bookmeterUrl": "https://bookmeter.com/books/9743485",
+   "introducedBy": "花咲 つむぎ",
+   "route": "映画→原作",
+   "intro": "膵臓の病気で余命の限られた少女と、その秘密を知ったクラスメイトの少年。期限のある日々の中で、生きている実感が濃くなっていく青春小説。",
+   "episodes": [
+    "2026-12-14"
+   ]
   }
  ]
 }
