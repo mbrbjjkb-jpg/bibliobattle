@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-14",
+  "title": "体を脱ぎ捨てる本と、期限のある本",
+  "banner": "clubroom",
+  "books": [
+   "neuromancer",
+   "kimi-no-suizo-wo-tabetai"
+  ]
+ },
+ {
   "date": "2026-12-13",
   "title": "銀河への列車と、火星へのロケット",
   "banner": "bookstore",
