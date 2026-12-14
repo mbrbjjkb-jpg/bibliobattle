@@ -467,6 +467,48 @@
    "episodes": [
     "2026-12-14"
    ]
+  },
+  {
+   "id": "jisei-no-yume",
+   "title": "自生の夢",
+   "author": "飛浩隆",
+   "publisher": "河出書房新社",
+   "tags": [
+    "SF",
+    "短編集",
+    "日本SF"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4309025218",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E8%87%AA%E7%94%9F%E3%81%AE%E5%A4%A2",
+   "introducedBy": "星野 りんね",
+   "route": "部員の紹介・貸し借り",
+   "intro": "人の暮らしや思考が自動で文章に記録される近未来。集まりすぎた言葉から生まれた〈忌字禍〉に、言葉の力で人を死に追いやった伝説の作家が挑む表題作など、短編七編を収録した日本SFの作品集。",
+   "episodes": [
+    "2026-12-15"
+   ]
+  },
+  {
+   "id": "boku-wa-yellow",
+   "title": "ぼくはイエローでホワイトで、ちょっとブルー",
+   "author": "ブレイディみかこ",
+   "publisher": "新潮社",
+   "tags": [
+    "ノンフィクション",
+    "エッセイ",
+    "社会",
+    "多様性",
+    "イギリス"
+   ],
+   "amazonRating": 4.5,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4103526815",
+   "bookmeterUrl": "https://bookmeter.com/books/13789029",
+   "introducedBy": "花咲 つむぎ",
+   "route": "顧問・先生の紹介",
+   "intro": "イギリスの中学校に通う息子と、その成長を見守る母。格差や差別、友達との衝突に向き合う親子の会話を通して、多様性とエンパシーを考えるノンフィクション。",
+   "episodes": [
+    "2026-12-15"
+   ]
   }
  ]
 }
