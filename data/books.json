@@ -509,6 +509,49 @@
    "episodes": [
     "2026-12-15"
    ]
+  },
+  {
+   "id": "jirai-glico",
+   "title": "地雷グリコ",
+   "author": "青崎有吾",
+   "publisher": "KADOKAWA",
+   "tags": [
+    "ミステリ",
+    "青春",
+    "ゲーム",
+    "日本ミステリ"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/404111165X",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E5%9C%B0%E9%9B%B7%E3%82%B0%E3%83%AA%E3%82%B3",
+   "introducedBy": "南雲 晴太",
+   "route": "書店で一目惚れ",
+   "intro": "階段じゃんけんに地雷を仕掛ける『地雷グリコ』など、誰もが知る遊びのルールを少し変えた勝負に、女子高生が挑む連作ミステリ。相手の考えを読む頭脳戦が熱い、本格ミステリ大賞受賞作。",
+   "episodes": [
+    "2026-12-16"
+   ]
+  },
+  {
+   "id": "blood-music",
+   "title": "ブラッド・ミュージック",
+   "author": "グレッグ・ベア",
+   "publisher": "早川書房",
+   "tags": [
+    "SF",
+    "ハードSF",
+    "バイオテクノロジー",
+    "海外文学",
+    "古典SF"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4150107084",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%83%96%E3%83%A9%E3%83%83%E3%83%89%E3%83%BB%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%83%83%E3%82%AF",
+   "introducedBy": "星野 りんね",
+   "route": "部員の紹介・貸し借り",
+   "intro": "知能を持つ細胞を自分の体に注射した研究者。細胞は増殖し、学び、人間の想像を超える進化を始める。生き物とは何かを問い直す、バイオテクノロジーSFの古典的名作。",
+   "episodes": [
+    "2026-12-16"
+   ]
   }
  ]
 }
