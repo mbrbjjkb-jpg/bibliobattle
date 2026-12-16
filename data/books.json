@@ -552,6 +552,49 @@
    "episodes": [
     "2026-12-16"
    ]
+  },
+  {
+   "id": "tau-zero",
+   "title": "タウ・ゼロ",
+   "author": "ポール・アンダースン",
+   "publisher": "東京創元社",
+   "tags": [
+    "SF",
+    "ハードSF",
+    "宇宙",
+    "時間",
+    "海外文学"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4488638058",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%82%BF%E3%82%A6%E3%83%BB%E3%82%BC%E3%83%AD",
+   "introducedBy": "桐生 蒼真",
+   "route": "部員の紹介・貸し借り",
+   "intro": "減速装置が壊れ、光速に近づきながら加速し続ける恒星間宇宙船。船内では数年でも外では何万年も過ぎていく。相対性理論を極限まで押し進めたハードSFの名作。",
+   "episodes": [
+    "2026-12-17"
+   ]
+  },
+  {
+   "id": "kagiri-aru-jikan",
+   "title": "限りある時間の使い方",
+   "author": "オリバー・バークマン",
+   "publisher": "かんき出版",
+   "tags": [
+    "ノンフィクション",
+    "実用",
+    "時間",
+    "海外文学"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4761276150",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E9%99%90%E3%82%8A%E3%81%82%E3%82%8B%E6%99%82%E9%96%93%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9",
+   "introducedBy": "南雲 晴太",
+   "route": "部外の友人から",
+   "intro": "人生は約四千週間。全部はできないと受け入れ、何をやらないか選ぶことから始める、効率主義への静かな反論。時間との付き合い方を考え直すノンフィクション。",
+   "episodes": [
+    "2026-12-17"
+   ]
   }
  ]
 }
