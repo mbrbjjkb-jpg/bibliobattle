@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-18",
+  "title": "図書室の鍵と、聞いてもらう技術",
+  "banner": "clubroom",
+  "books": [
+   "hon-to-kagi-no-kisetsu",
+   "kiku-gijutsu"
+  ]
+ },
+ {
   "date": "2026-12-17",
   "title": "光速の船と、限りある時間",
   "banner": "station",
