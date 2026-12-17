@@ -595,6 +595,48 @@
    "episodes": [
     "2026-12-17"
    ]
+  },
+  {
+   "id": "hon-to-kagi-no-kisetsu",
+   "title": "本と鍵の季節",
+   "author": "米澤穂信",
+   "publisher": "集英社",
+   "tags": [
+    "ミステリ",
+    "青春",
+    "学園",
+    "図書室"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/408744256X",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E6%9C%AC%E3%81%A8%E9%8D%B5%E3%81%AE%E5%AD%A3%E7%AF%80",
+   "introducedBy": "南雲 晴太",
+   "route": "部員の紹介・貸し借り",
+   "intro": "図書委員の男子二人が、図書室に持ち込まれる小さな謎を解いていく連作ミステリ。日常の引っかかりの奥にある人の気持ちまで見えてくる、少し苦い青春ミステリ。",
+   "episodes": [
+    "2026-12-18"
+   ]
+  },
+  {
+   "id": "kiku-gijutsu",
+   "title": "聞く技術 聞いてもらう技術",
+   "author": "東畑開人",
+   "publisher": "筑摩書房",
+   "tags": [
+    "ノンフィクション",
+    "心理学",
+    "新書",
+    "コミュニケーション"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4480075097",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E8%81%9E%E3%81%8F%E6%8A%80%E8%A1%93%20%E8%81%9E%E3%81%84%E3%81%A6%E3%82%82%E3%82%89%E3%81%86%E6%8A%80%E8%A1%93",
+   "introducedBy": "花咲 つむぎ",
+   "route": "顧問・先生の紹介",
+   "intro": "臨床心理士が、カウンセリングの現場から考える『聞く』ことの技術。相手が話しやすくなる聞き方と、自分の話を受け取ってもらうための差し出し方を、やさしく説く新書。",
+   "episodes": [
+    "2026-12-18"
+   ]
   }
  ]
 }
