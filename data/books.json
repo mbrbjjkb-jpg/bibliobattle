@@ -637,6 +637,47 @@
    "episodes": [
     "2026-12-18"
    ]
+  },
+  {
+   "id": "nameraka-na-sekai",
+   "title": "なめらかな世界と、その敵",
+   "author": "伴名練",
+   "publisher": "早川書房",
+   "tags": [
+    "SF",
+    "短編集",
+    "日本SF",
+    "青春"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4150315183",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%81%AA%E3%82%81%E3%82%89%E3%81%8B%E3%81%AA%E4%B8%96%E7%95%8C%E3%81%A8%E3%80%81%E3%81%9D%E3%81%AE%E6%95%B5",
+   "introducedBy": "星野 りんね",
+   "route": "書店で一目惚れ",
+   "intro": "ほとんどの人が並行世界を行き来できる世界で、その感覚を失った少女の孤独を描く表題作など、現代SFの最先端を青春の感情に落とし込んだ短編集。",
+   "episodes": [
+    "2026-12-19"
+   ]
+  },
+  {
+   "id": "hima-to-taikutsu",
+   "title": "暇と退屈の倫理学（増補新版）",
+   "author": "國分功一郎",
+   "publisher": "太田出版",
+   "tags": [
+    "ノンフィクション",
+    "哲学",
+    "倫理学"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4778314379",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E6%9A%87%E3%81%A8%E9%80%80%E5%B1%88%E3%81%AE%E5%80%AB%E7%90%86%E5%AD%A6%EF%BC%88%E5%A2%97%E8%A3%9C%E6%96%B0%E7%89%88%EF%BC%89",
+   "introducedBy": "桐生 蒼真",
+   "route": "部員の紹介・貸し借り",
+   "intro": "豊かさと暇を手に入れた人は、なぜ退屈するのか。暇と退屈を分けて考え、気晴らしの先にある生き方を問う哲学書。",
+   "episodes": [
+    "2026-12-19"
+   ]
   }
  ]
 }
