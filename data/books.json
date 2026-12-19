@@ -678,6 +678,48 @@
    "episodes": [
     "2026-12-19"
    ]
+  },
+  {
+   "id": "yoichi",
+   "title": "夜市",
+   "author": "恒川光太郎",
+   "publisher": "角川書店",
+   "tags": [
+    "ホラー",
+    "ファンタジー",
+    "短編集",
+    "怪談"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4048736515",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E5%A4%9C%E5%B8%82",
+   "introducedBy": "雨宮 ゆらら",
+   "route": "部員の紹介・貸し借り",
+   "intro": "人ならざるものたちが集まる不思議な夜市で、欲しいものと大切なものを交換する物語。美しく寂しい幻想ホラー。",
+   "episodes": [
+    "2026-12-20"
+   ]
+  },
+  {
+   "id": "tasha-no-kutsu",
+   "title": "他者の靴を履く",
+   "author": "ブレイディみかこ",
+   "publisher": "文藝春秋",
+   "tags": [
+    "ノンフィクション",
+    "社会",
+    "エンパシー",
+    "エッセイ"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4163913920",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E4%BB%96%E8%80%85%E3%81%AE%E9%9D%B4%E3%82%92%E5%B1%A5%E3%81%8F",
+   "introducedBy": "花咲 つむぎ",
+   "route": "顧問・先生の紹介",
+   "intro": "他者の立場に立って想像する力、エンパシーとは何か。同情との違いから、理解しようとする練習の意味を考える本。",
+   "episodes": [
+    "2026-12-20"
+   ]
   }
  ]
 }
