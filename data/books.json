@@ -720,6 +720,46 @@
    "episodes": [
     "2026-12-20"
    ]
+  },
+  {
+   "id": "hanchibakku",
+   "title": "ハンチバック",
+   "author": "市川沙央",
+   "publisher": "文藝春秋",
+   "tags": [
+    "日本小説",
+    "芥川賞",
+    "社会"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4163917128",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%83%8F%E3%83%B3%E3%83%81%E3%83%90%E3%83%83%E3%82%AF",
+   "introducedBy": "雨宮 ゆらら",
+   "route": "部員の紹介・貸し借り",
+   "intro": "重い障害のある女性が、自分の身体と世間の見る目に遠慮なく向き合う芥川賞受賞作。きれいごとにまとめられない怒りと欲望の小説。",
+   "episodes": [
+    "2026-12-21"
+   ]
+  },
+  {
+   "id": "chudotai-no-sekai",
+   "title": "中動態の世界",
+   "author": "國分功一郎",
+   "publisher": "新潮社",
+   "tags": [
+    "ノンフィクション",
+    "哲学",
+    "言語"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4101035423",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E4%B8%AD%E5%8B%95%E6%85%8B%E3%81%AE%E4%B8%96%E7%95%8C",
+   "introducedBy": "朝比奈 澪",
+   "route": "部員の紹介・貸し借り",
+   "intro": "『する』と『される』のどちらでもない中動態から、意志と責任の分け方を考え直す哲学の本。",
+   "episodes": [
+    "2026-12-21"
+   ]
   }
  ]
 }
