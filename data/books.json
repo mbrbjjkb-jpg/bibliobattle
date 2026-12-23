@@ -844,6 +844,47 @@
    "episodes": [
     "2026-12-23"
    ]
+  },
+  {
+   "id": "kafune",
+   "title": "カフネ",
+   "author": "阿部暁子",
+   "publisher": "講談社",
+   "tags": [
+    "日本小説",
+    "本屋大賞",
+    "青春"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4065350263",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%82%AB%E3%83%95%E3%83%8D",
+   "introducedBy": "花咲 つむぎ",
+   "route": "書店で一目惚れ",
+   "intro": "弟を亡くした野宮薫子が、弟の元恋人せつなの勤める家事代行サービス『カフネ』を手伝い、食事と家事を通して人々の暮らしと心を整えていく、本屋大賞受賞作。",
+   "episodes": [
+    "2026-12-24"
+   ]
+  },
+  {
+   "id": "inori-no-umi",
+   "title": "祈りの海",
+   "author": "グレッグ・イーガン",
+   "publisher": "早川書房",
+   "tags": [
+    "SF",
+    "短編集",
+    "海外文学",
+    "ハードSF"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4150113378",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E7%A5%88%E3%82%8A%E3%81%AE%E6%B5%B7",
+   "introducedBy": "星野 りんね",
+   "route": "書店で一目惚れ",
+   "intro": "惑星コブナントで聖ベアトリスを信じる青年が、微小生物の研究を通して信仰の土台を揺るがされる表題作ほか、自己と意識を問う短編11篇を収めた日本オリジナル短編集。",
+   "episodes": [
+    "2026-12-24"
+   ]
   }
  ]
 }
