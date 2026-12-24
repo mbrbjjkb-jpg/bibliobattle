@@ -885,6 +885,47 @@
    "episodes": [
     "2026-12-24"
    ]
+  },
+  {
+   "id": "shosetsu",
+   "title": "小説",
+   "author": "野﨑まど",
+   "publisher": "講談社",
+   "tags": [
+    "日本小説",
+    "読書",
+    "本屋大賞"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4065373263",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E5%B0%8F%E8%AA%AC",
+   "introducedBy": "月島 駿",
+   "route": "家族から",
+   "intro": "小説を読むことが何より好きな少年の生き方を通して、作り話であるはずの物語がなぜ人の心を動かすのかを問う、読書そのものを描いた長編小説。",
+   "episodes": [
+    "2026-12-25"
+   ]
+  },
+  {
+   "id": "keisan-suru-seimei",
+   "title": "計算する生命",
+   "author": "森田真生",
+   "publisher": "新潮社",
+   "tags": [
+    "ノンフィクション",
+    "数学",
+    "哲学",
+    "生命"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4103396520",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E8%A8%88%E7%AE%97%E3%81%99%E3%82%8B%E7%94%9F%E5%91%BD",
+   "introducedBy": "星野 りんね",
+   "route": "部員の紹介・貸し借り",
+   "intro": "石を数えることからコンピュータまで、計算の歴史をたどりながら、生命もまた計算しているのではないかと問い直す、数学と哲学のノンフィクション。",
+   "episodes": [
+    "2026-12-25"
+   ]
   }
  ]
 }
