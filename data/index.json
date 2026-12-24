@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-25",
+  "title": "読むことと、数えること",
+  "banner": "library",
+  "books": [
+   "shosetsu",
+   "keisan-suru-seimei"
+  ]
+ },
+ {
   "date": "2026-12-24",
   "title": "祈りと、温かいごはん",
   "banner": "bookstore",
