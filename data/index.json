@@ -1,5 +1,14 @@
 [
  {
+  "date": "2026-12-26",
+  "title": "海の惑星と、個体の言い分",
+  "banner": "station",
+  "books": [
+   "seishokuki",
+   "solaris"
+  ]
+ },
+ {
   "date": "2026-12-25",
   "title": "読むことと、数えること",
   "banner": "library",
