@@ -966,6 +966,48 @@
    "episodes": [
     "2026-12-26"
    ]
+  },
+  {
+   "id": "alps-seki-no-haha",
+   "title": "アルプス席の母",
+   "author": "早見和真",
+   "publisher": "小学館",
+   "tags": [
+    "日本小説",
+    "高校野球",
+    "家族",
+    "本屋大賞"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4093867135",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9%E5%B8%AD%E3%81%AE%E6%AF%8D",
+   "introducedBy": "南雲 晴太",
+   "route": "書店で一目惚れ",
+   "intro": "高校球児の母親を主人公にした小説。応援席から息子を見守り、父母会というもう一つのチームで戦う母親の人生を描く。",
+   "episodes": [
+    "2026-12-27"
+   ]
+  },
+  {
+   "id": "uchu-no-owari",
+   "title": "宇宙の終わりに何が起こるのか",
+   "author": "ケイティ・マック",
+   "publisher": "講談社",
+   "tags": [
+    "ノンフィクション",
+    "科学",
+    "宇宙",
+    "物理学"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4065174791",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E5%AE%87%E5%AE%99%E3%81%AE%E7%B5%82%E3%82%8F%E3%82%8A%E3%81%AB%E4%BD%95%E3%81%8C%E8%B5%B7%E3%81%93%E3%82%8B%E3%81%AE%E3%81%8B",
+   "introducedBy": "星野 りんね",
+   "route": "部員の紹介・貸し借り",
+   "intro": "宇宙はどう終わるのか。最新の宇宙論が予言する五つの終末シナリオをたどり、終わり方から今の宇宙の姿を見直す科学の本。",
+   "episodes": [
+    "2026-12-27"
+   ]
   }
  ]
 }
