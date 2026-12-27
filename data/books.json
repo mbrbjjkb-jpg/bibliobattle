@@ -1008,6 +1008,47 @@
    "episodes": [
     "2026-12-27"
    ]
+  },
+  {
+   "id": "tsuchi-to-seimei",
+   "title": "土と生命の46億年史",
+   "author": "藤井一至",
+   "publisher": "講談社",
+   "tags": [
+    "ノンフィクション",
+    "科学",
+    "地球",
+    "進化"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4065378389",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E5%9C%9F%E3%81%A8%E7%94%9F%E5%91%BD%E3%81%AE46%E5%84%84%E5%B9%B4%E5%8F%B2",
+   "introducedBy": "星野 りんね",
+   "route": "書店で一目惚れ",
+   "intro": "現代の科学技術でも作れない生命と土。粘土から生命の誕生、植物の上陸、文明の盛衰まで、土と生命が互いを作り合ってきた46億年の歴史をたどる科学の本。",
+   "episodes": [
+    "2026-12-28"
+   ]
+  },
+  {
+   "id": "sanshouo-no-shijukunichi",
+   "title": "サンショウウオの四十九日",
+   "author": "朝比奈秋",
+   "publisher": "新潮社",
+   "tags": [
+    "日本小説",
+    "芥川賞",
+    "家族"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4103557311",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%82%B5%E3%83%B3%E3%82%B7%E3%83%A7%E3%82%A6%E3%82%A6%E3%82%AA%E3%81%AE%E5%9B%9B%E5%8D%81%E4%B9%9D%E6%97%A5",
+   "introducedBy": "雨宮 ゆらら",
+   "route": "部員の紹介・貸し借り",
+   "intro": "二人で一つの身体を生きる結合双生児の姉妹、杏と瞬。伯父の死から四十九日までの日々を通して、自己の境界と命のあり方を問い直す芥川賞受賞作。",
+   "episodes": [
+    "2026-12-28"
+   ]
   }
  ]
 }
