@@ -1049,6 +1049,47 @@
    "episodes": [
     "2026-12-28"
    ]
+  },
+  {
+   "id": "bari-sangyo",
+   "title": "バリ山行",
+   "author": "松永K三蔵",
+   "publisher": "講談社",
+   "tags": [
+    "日本小説",
+    "芥川賞",
+    "登山",
+    "仕事"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4065369606",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%83%90%E3%83%AA%E5%B1%B1%E8%A1%8C",
+   "introducedBy": "桐生 蒼真",
+   "route": "部員の紹介・貸し借り",
+   "intro": "人付き合いの苦手な会社員・波多が、社内登山をきっかけに、登山道を外れるバリエーションルートを一人で行くベテラン社員・妻鹿に惹かれていく。山と街、それぞれの危機を重ねる芥川賞受賞作。",
+   "episodes": [
+    "2026-12-29"
+   ]
+  },
+  {
+   "id": "sense-no-tetsugaku",
+   "title": "センスの哲学",
+   "author": "千葉雅也",
+   "publisher": "文藝春秋",
+   "tags": [
+    "ノンフィクション",
+    "哲学",
+    "芸術"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4163918272",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%82%BB%E3%83%B3%E3%82%B9%E3%81%AE%E5%93%B2%E5%AD%A6",
+   "introducedBy": "朝比奈 澪",
+   "route": "部員の紹介・貸し借り",
+   "intro": "服選びから音楽、絵画まで言われる『センスがいい』とは何か。意味や目的ではなくリズムとしてものごとを捉える感覚を、芸術を横断しながら考える哲学の本。",
+   "episodes": [
+    "2026-12-29"
+   ]
   }
  ]
 }
