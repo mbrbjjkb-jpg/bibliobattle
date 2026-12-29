@@ -1090,6 +1090,46 @@
    "episodes": [
     "2026-12-29"
    ]
+  },
+  {
+   "id": "kimi-ga-te-ni-suru-hazu",
+   "title": "君が手にするはずだった黄金について",
+   "author": "小川哲",
+   "publisher": "新潮社",
+   "tags": [
+    "日本小説",
+    "連作短編集"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4103553111",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E5%90%9B%E3%81%8C%E6%89%8B%E3%81%AB%E3%81%99%E3%82%8B%E3%81%AF%E3%81%9A%E3%81%A0%E3%81%A3%E3%81%9F%E9%BB%84%E9%87%91%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
+   "introducedBy": "朝比奈 澪",
+   "route": "書店で一目惚れ",
+   "intro": "語り手の周りで、誰かが富や成功や評価といった『黄金』を得ようとし、得たはずのものを手放していく。比べる気持ちと見栄を静かに見つめる連作短編集。",
+   "episodes": [
+    "2026-12-30"
+   ]
+  },
+  {
+   "id": "kaiju-gakusha",
+   "title": "海獣学者、クジラを解剖する。",
+   "author": "田島木綿子",
+   "publisher": "山と溪谷社",
+   "tags": [
+    "ノンフィクション",
+    "科学",
+    "海洋生物",
+    "エッセイ"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4635062953",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E6%B5%B7%E7%8D%A3%E5%AD%A6%E8%80%85%E3%80%81%E3%82%AF%E3%82%B8%E3%83%A9%E3%82%92%E8%A7%A3%E5%89%96%E3%81%99%E3%82%8B%E3%80%82",
+   "introducedBy": "星野 りんね",
+   "route": "部員の紹介・貸し借り",
+   "intro": "海岸に打ち上げられたクジラを解剖し、死因や暮らしを調べる海獣学者の現場を描くノンフィクション。一頭の死から群れ全体を守る手がかりを探る。",
+   "episodes": [
+    "2026-12-30"
+   ]
   }
  ]
 }
