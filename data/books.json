@@ -1130,6 +1130,68 @@
    "episodes": [
     "2026-12-30"
    ]
+  },
+  {
+   "id": "klara-to-ohisama",
+   "title": "クララとお日さま",
+   "author": "カズオ・イシグロ",
+   "publisher": "早川書房",
+   "tags": [
+    "SF",
+    "AI",
+    "ロボット",
+    "海外文学",
+    "ノーベル賞作家"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4152100060",
+   "bookmeterUrl": "https://bookmeter.com/books/17557025",
+   "introducedBy": "朝比奈 澪",
+   "route": "書店で一目惚れ",
+   "intro": "人間の子どもの友達になるために作られた人工親友クララが、病弱な少女ジョジーと暮らし、お日さまに祈る。愛と心のあり方を問う、静かなSF小説。",
+   "episodes": [
+    "2026-12-31"
+   ]
+  },
+  {
+   "id": "factfulness",
+   "title": "ファクトフルネス",
+   "author": "ハンス・ロスリング他",
+   "publisher": "日経BP社",
+   "tags": [
+    "ノンフィクション",
+    "データ",
+    "社会"
+   ],
+   "amazonRating": 4.4,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4822289605",
+   "bookmeterUrl": "https://bookmeter.com/books/13487026",
+   "introducedBy": "南雲 晴太",
+   "route": "部員の紹介・貸し借り",
+   "intro": "世界についての思い込みを十の本能に分け、データで事実を正しく見る習慣を説くノンフィクション。悪い面も良い面も同時に見る見方を教えてくれる。",
+   "episodes": [
+    "2026-12-31"
+   ]
+  },
+  {
+   "id": "spring-onda",
+   "title": "spring",
+   "author": "恩田陸",
+   "publisher": "筑摩書房",
+   "tags": [
+    "日本小説",
+    "バレエ",
+    "青春"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4480805168",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=spring",
+   "introducedBy": "月島 駿",
+   "route": "部員の紹介・貸し借り",
+   "intro": "バレエの世界を舞台に、天才的なダンサーの姿を複数の視点から描く長編小説。跳躍の意味を持つ題名の通り、才能が形になるまでの時間を描く。",
+   "episodes": [
+    "2026-12-31"
+   ]
   }
  ]
 }
