@@ -1192,6 +1192,47 @@
    "episodes": [
     "2026-12-31"
    ]
+  },
+  {
+   "id": "momo",
+   "title": "モモ",
+   "author": "ミヒャエル・エンデ",
+   "publisher": "岩波書店",
+   "tags": [
+    "ファンタジー",
+    "児童文学",
+    "海外文学",
+    "時間"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4001106876",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%83%A2%E3%83%A2",
+   "introducedBy": "雨宮 ゆらら",
+   "route": "部員の紹介・貸し借り",
+   "intro": "人の話を聞くのが上手な女の子モモと、大人たちから時間を盗む『時間どろぼう』たちの物語。忙しさと時間の意味を問う、エンデの名作。",
+   "episodes": [
+    "2027-01-01"
+   ]
+  },
+  {
+   "id": "fermat-no-saishu-teiri",
+   "title": "フェルマーの最終定理",
+   "author": "サイモン・シン",
+   "publisher": "新潮社",
+   "tags": [
+    "ノンフィクション",
+    "数学",
+    "科学"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4105393014",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E3%83%95%E3%82%A7%E3%83%AB%E3%83%9E%E3%83%BC%E3%81%AE%E6%9C%80%E7%B5%82%E5%AE%9A%E7%90%86",
+   "introducedBy": "星野 りんね",
+   "route": "部員の紹介・貸し借り",
+   "intro": "余白に書ききれなかったという一文から、三百年以上にわたる証明への挑戦を描く数学ノンフィクション。失敗の積み重ねが数学を育てていく。",
+   "episodes": [
+    "2027-01-01"
+   ]
   }
  ]
 }
