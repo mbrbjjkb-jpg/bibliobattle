@@ -1,5 +1,14 @@
 [
  {
+  "date": "2027-01-01",
+  "title": "元日の余白と、盗まれた時間",
+  "banner": "generic",
+  "books": [
+   "momo",
+   "fermat-no-saishu-teiri"
+  ]
+ },
+ {
   "date": "2026-12-31",
   "title": "大晦日の五分間、祈りと数字と跳躍と",
   "banner": "tournament",
