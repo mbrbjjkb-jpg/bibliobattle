@@ -1233,6 +1233,47 @@
    "episodes": [
     "2027-01-01"
    ]
+  },
+  {
+   "id": "kimi-no-quiz",
+   "title": "君のクイズ",
+   "author": "小川哲",
+   "publisher": "朝日新聞出版",
+   "tags": [
+    "日本小説",
+    "ミステリ",
+    "クイズ",
+    "本屋大賞"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4022518375",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E5%90%9B%E3%81%AE%E3%82%AF%E3%82%A4%E3%82%BA",
+   "introducedBy": "南雲 晴太",
+   "route": "書店で一目惚れ",
+   "intro": "クイズ番組の決勝で起きた、問題文を聞かずに正解する『ゼロ文字押し』。その謎を追うクイズプレイヤーの姿を通して、答えにたどり着く道の個人的な蓄積を描く小説。",
+   "episodes": [
+    "2027-01-02"
+   ]
+  },
+  {
+   "id": "ango-gijutsu-nyumon",
+   "title": "暗号技術入門",
+   "author": "結城浩",
+   "publisher": "SBクリエイティブ",
+   "tags": [
+    "ノンフィクション",
+    "暗号",
+    "コンピュータ"
+   ],
+   "amazonRating": null,
+   "amazonUrl": "https://www.amazon.co.jp/dp/4797382228",
+   "bookmeterUrl": "https://bookmeter.com/search?keyword=%E6%9A%97%E5%8F%B7%E6%8A%80%E8%A1%93%E5%85%A5%E9%96%80",
+   "introducedBy": "星野 りんね",
+   "route": "書店で一目惚れ",
+   "intro": "共通鍵暗号から公開鍵暗号、ハッシュ、デジタル署名まで、暗号の仕組みを対話形式でやさしく解き明かす入門書。日常の通信を守る技術の裏側が見えてくる。",
+   "episodes": [
+    "2027-01-02"
+   ]
   }
  ]
 }
