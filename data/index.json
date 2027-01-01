@@ -1,5 +1,14 @@
 [
  {
+  "date": "2027-01-02",
+  "title": "問題文の前に押すボタンと、鍵のない手紙",
+  "banner": "bookstore",
+  "books": [
+   "kimi-no-quiz",
+   "ango-gijutsu-nyumon"
+  ]
+ },
+ {
   "date": "2027-01-01",
   "title": "元日の余白と、盗まれた時間",
   "banner": "generic",
